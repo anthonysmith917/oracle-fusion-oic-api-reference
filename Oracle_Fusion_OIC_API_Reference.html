@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oracle Fusion & OIC — API Reference</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        bg: { 900:'#0f1117', 800:'#161822', 700:'#1c2030', 600:'#242838', 500:'#2c3044' },
+        tx: { 100:'#f1f5f9', 200:'#cbd5e1', 300:'#94a3b8', 400:'#64748b', 500:'#475569' },
+        ac: { 400:'#4f8ef7', 500:'#3b7cf5', 600:'#2563eb', 700:'#1d4ed8' },
+        bd: { 700:'#2a2e3e', 600:'#333750' },
+        mg: { g:'#34d399', b:'#4f8ef7', y:'#fbbf24', o:'#fb923c', r:'#f87171', p:'#a78bfa', t:'#2dd4bf', pk:'#f472b6', ig:'#818cf8' },
+      },
+      fontFamily: { sans:['Inter','sans-serif'], mono:['JetBrains Mono','monospace'] },
+    }
+  }
+};
+</script>
+<style>
+*{scrollbar-width:thin;scrollbar-color:#2a2e3e #0f1117}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#0f1117}
+::-webkit-scrollbar-thumb{background:#2a2e3e;border-radius:3px}
+body{background:#0f1117;color:#cbd5e1;font-family:'Inter',sans-serif;margin:0}
+.code-font{font-family:'JetBrains Mono',monospace}
+.tab-active{color:#4f8ef7;border-bottom:2px solid #4f8ef7}
+.tab-inactive{color:#64748b;border-bottom:2px solid transparent}
+.tab-inactive:hover{color:#94a3b8}
+.method-get{background:rgba(79,142,247,0.12);color:#4f8ef7}
+.method-post{background:rgba(52,211,153,0.12);color:#34d399}
+.method-put{background:rgba(251,191,36,0.12);color:#fbbf24}
+.method-patch{background:rgba(251,146,60,0.12);color:#fb923c}
+.method-delete{background:rgba(248,113,113,0.12);color:#f87171}
+.sidebar-item{transition:background .15s}
+.sidebar-item:hover{background:#242838}
+.sidebar-item.active{background:rgba(79,142,247,0.1);color:#4f8ef7}
+.card{background:#1c2030;border:1px solid #2a2e3e;border-radius:12px}
+.stat-card{background:#1c2030;border:1px solid #2a2e3e;border-radius:12px;padding:20px}
+.toast{position:fixed;bottom:24px;right:24px;background:#34d399;color:#0f1117;padding:8px 20px;border-radius:8px;font-weight:600;font-size:14px;z-index:9999;opacity:0;transition:opacity .3s}
+.toast.show{opacity:1}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+.schema-table th{position:sticky;top:0;background:#242838;z-index:1}
+.pill-active{background:rgba(79,142,247,0.15);color:#4f8ef7;border-color:#4f8ef7}
+.pill-inactive{background:transparent;color:#64748b;border-color:#2a2e3e}
+.pill-inactive:hover{color:#94a3b8;border-color:#333750}
+</style>
+</head>
+<body data-id="0" class="min-h-screen flex flex-col">
+<app-icon data-id="1" hidden data-icon="cloud" data-palette="Blue"></app-icon>
+
+<!-- TOAST -->
+<div data-id="2" id="toast" class="toast">Copied!</div>
+
+<!-- HEADER -->
+<header data-id="3" class="fixed top-0 left-0 right-0 z-50 bg-bg-900/95 backdrop-blur border-b border-bd-700 h-14 flex items-center px-4 md:px-6">
+  <button data-id="4" id="mobile-menu-btn" class="md:hidden p-2 mr-2 text-tx-300 hover:text-tx-100 rounded-lg hover:bg-bg-700">
+    <i data-id="5" data-lucide="menu" class="w-5 h-5"></i>
+  </button>
+  <div data-id="6" class="flex items-center gap-2.5 mr-4 flex-shrink-0">
+    <i data-id="7" data-lucide="cloud" class="w-5 h-5 text-ac-400"></i>
+    <span data-id="8" class="font-semibold text-tx-100 text-sm hidden sm:inline">Oracle Fusion & OIC</span>
+    <span data-id="9" class="font-semibold text-tx-100 text-sm sm:hidden">Fusion/OIC</span>
+    <span data-id="10" class="text-[10px] font-mono bg-bg-700 text-tx-300 px-2 py-0.5 rounded hidden lg:inline">v11.13.18.05 / v1 — Jun 2026</span>
+  </div>
+  <div data-id="11" class="flex-1 max-w-md ml-auto">
+    <div data-id="12" class="relative">
+      <i data-id="13" data-lucide="search" class="w-4 h-4 text-tx-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+      <input data-id="14" id="global-search" type="text" placeholder="Search resources, endpoints, notes…" class="w-full bg-bg-700 border border-bd-700 rounded-lg text-sm text-tx-100 pl-9 pr-4 py-1.5 placeholder-tx-500 focus:outline-none focus:border-ac-400/50 transition" />
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR OVERLAY -->
+<div data-id="15" id="sidebar-overlay" class="overlay hidden"></div>
+
+<!-- SIDEBAR -->
+<aside data-id="16" id="sidebar" class="fixed top-14 left-0 bottom-0 w-[260px] bg-bg-800 border-r border-bd-700 z-40 overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform">
+  <div data-id="17" class="flex items-center justify-between px-4 pt-4 pb-2">
+    <span data-id="18" class="text-[11px] font-semibold uppercase tracking-widest text-tx-400">Modules</span>
+    <button data-id="19" id="sidebar-close" class="md:hidden p-1 text-tx-400 hover:text-tx-100 rounded"><i data-id="20" data-lucide="x" class="w-4 h-4"></i></button>
+  </div>
+
+  <!-- Oracle Fusion separator -->
+  <div data-id="21" class="px-4 pt-3 pb-1 flex items-center gap-2">
+    <div data-id="22" class="w-0.5 h-4 bg-ac-400 rounded-full"></div>
+    <span data-id="23" class="text-[10px] font-bold uppercase tracking-[.15em] text-ac-400">Oracle Fusion</span>
+  </div>
+  <nav data-id="24" id="sidebar-nav-fusion" class="px-2 space-y-0.5">
+    <div data-id="25" class="sidebar-group" data-module="ERP/FSCM">
+      <button data-id="26" class="sidebar-group-btn w-full flex items-center gap-2 px-2 py-1.5 text-sm text-tx-300 hover:text-tx-100 rounded-lg sidebar-item">
+        <i data-id="27" data-lucide="layers" class="w-4 h-4 flex-shrink-0"></i>
+        <span data-id="28" class="flex-1 text-left">ERP / FSCM</span>
+        <span data-id="29" class="text-[10px] text-tx-500 mr-1 tabular-nums" id="count-ERP/FSCM">20</span>
+        <i data-id="30" data-lucide="chevron-right" class="w-3 h-3 flex-shrink-0 transition-transform sidebar-chevron"></i>
+      </button>
+      <div data-id="31" class="sidebar-children hidden pl-8 space-y-0.5 mt-0.5"></div>
+    </div>
+    <div data-id="32" class="sidebar-group" data-module="HCM">
+      <button data-id="33" class="sidebar-group-btn w-full flex items-center gap-2 px-2 py-1.5 text-sm text-tx-300 hover:text-tx-100 rounded-lg sidebar-item">
+        <i data-id="34" data-lucide="users" class="w-4 h-4 flex-shrink-0"></i>
+        <span data-id="35" class="flex-1 text-left">HCM</span>
+        <span data-id="36" class="text-[10px] text-tx-500 mr-1 tabular-nums" id="count-HCM">16</span>
+        <i data-id="37" data-lucide="chevron-right" class="w-3 h-3 flex-shrink-0 transition-transform sidebar-chevron"></i>
+      </button>
+      <div data-id="38" class="sidebar-children hidden pl-8 space-y-0.5 mt-0.5"></div>
+    </div>
+    <div data-id="39" class="sidebar-group" data-module="CX/Sales">
+      <button data-id="40" class="sidebar-group-btn w-full flex items-center gap-2 px-2 py-1.5 text-sm text-tx-300 hover:text-tx-100 rounded-lg sidebar-item">
+        <i data-id="41" data-lucide="briefcase" class="w-4 h-4 flex-shrink-0"></i>
+        <span data-id="42" class="flex-1 text-left">CX / Sales</span>
+        <span data-id="43" class="text-[10px] text-tx-500 mr-1 tabular-nums" id="count-CX/Sales">13</span>
+        <i data-id="44" data-lucide="chevron-right" class="w-3 h-3 flex-shrink-0 transition-transform sidebar-chevron"></i>
+      </button>
+      <div data-id="45" class="sidebar-children hidden pl-8 space-y-0.5 mt-0.5"></div>
+    </div>
+    <div data-id="46" class="sidebar-group" data-module="Common">
+      <button data-id="47" class="sidebar-group-btn w-full flex items-center gap-2 px-2 py-1.5 text-sm text-tx-300 hover:text-tx-100 rounded-lg sidebar-item">
+        <i data-id="48" data-lucide="settings" class="w-4 h-4 flex-shrink-0"></i>
+        <span data-id="49" class="flex-1 text-left">Common Features</span>
+        <span data-id="50" class="text-[10px] text-tx-500 mr-1 tabular-nums" id="count-Common">8</span>
+        <i data-id="51" data-lucide="chevron-right" class="w-3 h-3 flex-shrink-0 transition-transform sidebar-chevron"></i>
+      </button>
+      <div data-id="52" class="sidebar-children hidden pl-8 space-y-0.5 mt-0.5"></div>
+    </div>
+  </nav>
+
+  <!-- Oracle OIC separator -->
+  <div data-id="53" class="px-4 pt-4 pb-1 flex items-center gap-2">
+    <div data-id="54" class="w-0.5 h-4 bg-mg-o rounded-full"></div>
+    <span data-id="55" class="text-[10px] font-bold uppercase tracking-[.15em] text-mg-o">Oracle OIC</span>
+  </div>
+  <nav data-id="56" id="sidebar-nav-oic" class="px-2 space-y-0.5 pb-6">
+    <div data-id="57" class="sidebar-group" data-module="Integrations">
+      <button data-id="58" class="sidebar-group-btn w-full flex items-center gap-2 px-2 py-1.5 text-sm text-tx-300 hover:text-tx-100 rounded-lg sidebar-item">
+        <i data-id="59" data-lucide="git-branch" class="w-4 h-4 flex-shrink-0"></i>
+        <span data-id="60" class="flex-1 text-left">Integrations</span>
+        <span data-id="61" class="text-[10px] text-tx-500 mr-1 tabular-nums" id="count-Integrations">8</span>
+        <i data-id="62" data-lucide="chevron-right" class="w-3 h-3 flex-shrink-0 transition-transform sidebar-chevron"></i>
+      </button>
+      <div data-id="63" class="sidebar-children hidden pl-8 space-y-0.5 mt-0.5"></div>
+    </div>
+    <div data-id="64" class="sidebar-group" data-module="Connections">
+      <button data-id="65" class="sidebar-group-btn w-full flex items-center gap-2 px-2 py-1.5 text-sm text-tx-300 hover:text-tx-100 rounded-lg sidebar-item">
+        <i data-id="66" data-lucide="link" class="w-4 h-4 flex-shrink-0"></i>
+        <span data-id="67" class="flex-1 text-left">Connections</span>
+        <span data-id="68" class="text-[10px] text-tx-500 mr-1 tabular-nums" id="count-Connections">3</span>
+        <i data-id="69" data-lucide="chevron-right" class="w-3 h-3 flex-shrink-0 transition-transform sidebar-chevron"></i>
+      </button>
+      <div data-id="70" class="sidebar-children hidden pl-8 space-y-0.5 mt-0.5"></div>
+    </div>
+    <div data-id="71" class="sidebar-group" data-module="Packages">
+      <button data-id="72" class="sidebar-group-btn w-full flex items-center gap-2 px-2 py-1.5 text-sm text-tx-300 hover:text-tx-100 rounded-lg sidebar-item">
+        <i data-id="73" data-lucide="package" class="w-4 h-4 flex-shrink-0"></i>
+        <span data-id="74" class="flex-1 text-left">Packages</span>
+        <span data-id="75" class="text-[10px] text-tx-500 mr-1 tabular-nums" id="count-Packages">3</span>
+        <i data-id="76" data-lucide="chevron-right" class="w-3 h-3 flex-shrink-0 transition-transform sidebar-chevron"></i>
+      </button>
+      <div data-id="77" class="sidebar-children hidden pl-8 space-y-0.5 mt-0.5"></div>
+    </div>
+    <div data-id="78" class="sidebar-group" data-module="Monitoring">
+      <button data-id="79" class="sidebar-group-btn w-full flex items-center gap-2 px-2 py-1.5 text-sm text-tx-300 hover:text-tx-100 rounded-lg sidebar-item">
+        <i data-id="80" data-lucide="activity" class="w-4 h-4 flex-shrink-0"></i>
+        <span data-id="81" class="flex-1 text-left">Monitoring</span>
+        <span data-id="82" class="text-[10px] text-tx-500 mr-1 tabular-nums" id="count-Monitoring">6</span>
+        <i data-id="83" data-lucide="chevron-right" class="w-3 h-3 flex-shrink-0 transition-transform sidebar-chevron"></i>
+      </button>
+      <div data-id="84" class="sidebar-children hidden pl-8 space-y-0.5 mt-0.5"></div>
+    </div>
+    <div data-id="85" class="sidebar-group" data-module="B2B/Process">
+      <button data-id="86" class="sidebar-group-btn w-full flex items-center gap-2 px-2 py-1.5 text-sm text-tx-300 hover:text-tx-100 rounded-lg sidebar-item">
+        <i data-id="87" data-lucide="repeat" class="w-4 h-4 flex-shrink-0"></i>
+        <span data-id="88" class="flex-1 text-left">B2B / Process</span>
+        <span data-id="89" class="text-[10px] text-tx-500 mr-1 tabular-nums" id="count-B2B/Process">8</span>
+        <i data-id="90" data-lucide="chevron-right" class="w-3 h-3 flex-shrink-0 transition-transform sidebar-chevron"></i>
+      </button>
+      <div data-id="91" class="sidebar-children hidden pl-8 space-y-0.5 mt-0.5"></div>
+    </div>
+    <div data-id="92" class="sidebar-group" data-module="Environment">
+      <button data-id="93" class="sidebar-group-btn w-full flex items-center gap-2 px-2 py-1.5 text-sm text-tx-300 hover:text-tx-100 rounded-lg sidebar-item">
+        <i data-id="94" data-lucide="server" class="w-4 h-4 flex-shrink-0"></i>
+        <span data-id="95" class="flex-1 text-left">Environment</span>
+        <span data-id="96" class="text-[10px] text-tx-500 mr-1 tabular-nums" id="count-Environment">3</span>
+        <i data-id="97" data-lucide="chevron-right" class="w-3 h-3 flex-shrink-0 transition-transform sidebar-chevron"></i>
+      </button>
+      <div data-id="98" class="sidebar-children hidden pl-8 space-y-0.5 mt-0.5"></div>
+    </div>
+  </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div data-id="99" class="mt-14 md:ml-[260px] flex-1 flex flex-col">
+  <!-- TABS -->
+  <div data-id="100" class="border-b border-bd-700 bg-bg-900/80 backdrop-blur sticky top-14 z-30">
+    <div data-id="101" class="flex overflow-x-auto px-4 md:px-6 gap-1 no-scrollbar" style="scrollbar-width:none">
+      <button data-id="102" class="tab-btn tab-active whitespace-nowrap px-4 py-3 text-sm font-medium transition" data-tab="overview">Overview</button>
+      <button data-id="103" class="tab-btn tab-inactive whitespace-nowrap px-4 py-3 text-sm font-medium transition" data-tab="resources">API Resources</button>
+      <button data-id="104" class="tab-btn tab-inactive whitespace-nowrap px-4 py-3 text-sm font-medium transition" data-tab="schemas">Schemas</button>
+      <button data-id="105" class="tab-btn tab-inactive whitespace-nowrap px-4 py-3 text-sm font-medium transition" data-tab="integration-map">Integration Map</button>
+      <button data-id="106" class="tab-btn tab-inactive whitespace-nowrap px-4 py-3 text-sm font-medium transition" data-tab="arch-notes">Architecture Notes</button>
+    </div>
+  </div>
+
+  <!-- TAB CONTENT -->
+  <main data-id="107" class="flex-1 p-4 md:p-6">
+
+    <!-- OVERVIEW TAB -->
+    <section data-id="108" id="tab-overview" class="tab-content space-y-6">
+      <div data-id="109">
+        <h2 data-id="110" class="text-2xl md:text-3xl font-bold text-tx-100">API & Integration Reference</h2>
+        <p data-id="111" class="text-tx-300 mt-1">Comprehensive reference for Oracle Fusion Cloud REST APIs and Oracle Integration Cloud (OIC) REST APIs.</p>
+      </div>
+
+      <!-- Stat Cards -->
+      <div data-id="112" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div data-id="113" class="stat-card">
+          <div data-id="114" class="text-[11px] font-medium uppercase tracking-wider text-tx-400 mb-1">Systems</div>
+          <div data-id="115" class="text-2xl font-bold text-tx-100 tabular-nums">2</div>
+          <div data-id="116" class="text-xs text-tx-500 mt-0.5">Fusion & OIC</div>
+        </div>
+        <div data-id="117" class="stat-card">
+          <div data-id="118" class="text-[11px] font-medium uppercase tracking-wider text-tx-400 mb-1">Total Resources</div>
+          <div data-id="119" class="text-2xl font-bold text-ac-400 tabular-nums">88</div>
+          <div data-id="120" class="text-xs text-tx-500 mt-0.5">Across 10 modules</div>
+        </div>
+        <div data-id="121" class="stat-card">
+          <div data-id="122" class="text-[11px] font-medium uppercase tracking-wider text-tx-400 mb-1">Deep Schemas</div>
+          <div data-id="123" class="text-2xl font-bold text-tx-100 tabular-nums">18</div>
+          <div data-id="124" class="text-xs text-tx-500 mt-0.5">Field-level detail</div>
+        </div>
+        <div data-id="125" class="stat-card">
+          <div data-id="126" class="text-[11px] font-medium uppercase tracking-wider text-tx-400 mb-1">Source</div>
+          <div data-id="127" class="text-lg font-bold text-tx-100">Oracle Docs</div>
+          <div data-id="128" class="text-xs text-tx-500 mt-0.5">Jun 2026</div>
+        </div>
+      </div>
+
+      <!-- Infrastructure -->
+      <div data-id="129" class="card p-5 md:p-6">
+        <div data-id="130" class="flex items-center gap-2 mb-4">
+          <i data-id="131" data-lucide="server" class="w-5 h-5 text-ac-400"></i>
+          <h3 data-id="132" class="text-lg font-semibold text-tx-100">Infrastructure</h3>
+        </div>
+        <div data-id="133" class="grid md:grid-cols-2 gap-6">
+          <!-- Base URLs -->
+          <div data-id="134">
+            <h4 data-id="135" class="text-sm font-semibold text-tx-200 mb-3">Base URLs</h4>
+            <div data-id="136" class="space-y-2.5">
+              <div data-id="137">
+                <span data-id="138" class="text-[11px] font-medium uppercase tracking-wider text-tx-400">FSCM (ERP)</span>
+                <div data-id="139" class="code-font text-xs text-ac-400 bg-bg-900 rounded-lg px-3 py-1.5 mt-1 break-all">https://{host}.fa.{dc}.oraclecloud.com/fscmRestApi/resources/11.13.18.05/</div>
+              </div>
+              <div data-id="140">
+                <span data-id="141" class="text-[11px] font-medium uppercase tracking-wider text-tx-400">HCM</span>
+                <div data-id="142" class="code-font text-xs text-ac-400 bg-bg-900 rounded-lg px-3 py-1.5 mt-1 break-all">https://{host}.fa.{dc}.oraclecloud.com/hcmRestApi/resources/11.13.18.05/</div>
+              </div>
+              <div data-id="143">
+                <span data-id="144" class="text-[11px] font-medium uppercase tracking-wider text-tx-400">CX / Sales</span>
+                <div data-id="145" class="code-font text-xs text-ac-400 bg-bg-900 rounded-lg px-3 py-1.5 mt-1 break-all">https://{host}.fa.{dc}.oraclecloud.com/crmRestApi/resources/11.13.18.05/</div>
+              </div>
+              <div data-id="146">
+                <span data-id="147" class="text-[11px] font-medium uppercase tracking-wider text-tx-400">Common</span>
+                <div data-id="148" class="code-font text-xs text-ac-400 bg-bg-900 rounded-lg px-3 py-1.5 mt-1 break-all">https://{host}.fa.{dc}.oraclecloud.com/commonApi/resources/11.13.18.05/</div>
+              </div>
+              <div data-id="149">
+                <span data-id="150" class="text-[11px] font-medium uppercase tracking-wider text-tx-400">OIC</span>
+                <div data-id="151" class="code-font text-xs text-ac-400 bg-bg-900 rounded-lg px-3 py-1.5 mt-1 break-all">https://{host}.integration.{dc}.oraclecloud.com/ic/api/integration/v1/</div>
+              </div>
+              <div data-id="152">
+                <span data-id="153" class="text-[11px] font-medium uppercase tracking-wider text-tx-400">OIC Process</span>
+                <div data-id="154" class="code-font text-xs text-ac-400 bg-bg-900 rounded-lg px-3 py-1.5 mt-1 break-all">https://{host}.integration.{dc}.oraclecloud.com/ic/api/process/v1/</div>
+              </div>
+            </div>
+          </div>
+          <!-- Auth -->
+          <div data-id="155">
+            <h4 data-id="156" class="text-sm font-semibold text-tx-200 mb-3">Authentication</h4>
+            <div data-id="157" class="space-y-3 text-sm">
+              <div data-id="158" class="flex gap-2"><span data-id="159" class="text-tx-400 flex-shrink-0">Scheme:</span><span data-id="160" class="text-tx-200">Basic Auth (dev/test) or OAuth 2.0 (production)</span></div>
+              <div data-id="161">
+                <span data-id="162" class="text-tx-400 block mb-1">Headers:</span>
+                <div data-id="163" class="code-font text-xs text-mg-g bg-bg-900 rounded-lg px-3 py-1.5 break-all">Authorization: Bearer {access_token}</div>
+                <div data-id="164" class="code-font text-xs text-mg-y bg-bg-900 rounded-lg px-3 py-1.5 mt-1 break-all">Authorization: Basic {base64}</div>
+              </div>
+              <div data-id="165" class="flex gap-2"><span data-id="166" class="text-tx-400 flex-shrink-0">Token URL:</span><span data-id="167" class="code-font text-xs text-ac-400 break-all">https://{idcs-host}/oauth2/v1/token</span></div>
+              <div data-id="168" class="flex gap-2"><span data-id="169" class="text-tx-400 flex-shrink-0">Content-Type:</span><span data-id="170" class="code-font text-xs text-tx-200">application/json</span></div>
+              <div data-id="171" class="flex gap-2"><span data-id="172" class="text-tx-400 flex-shrink-0">Accept:</span><span data-id="173" class="code-font text-xs text-tx-200">application/json</span></div>
+              <div data-id="174" class="flex gap-2"><span data-id="175" class="text-tx-400 flex-shrink-0">OIC:</span><span data-id="176" class="text-tx-200 text-xs">Also supports <span data-id="177" class="code-font text-mg-o">X-ID-TENANT-NAME</span> header</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Start cURL -->
+      <div data-id="178" class="card p-5 md:p-6">
+        <div data-id="179" class="flex items-center justify-between mb-3">
+          <div data-id="180" class="flex items-center gap-2">
+            <i data-id="181" data-lucide="terminal" class="w-5 h-5 text-ac-400"></i>
+            <h3 data-id="182" class="text-lg font-semibold text-tx-100">Quick Start — cURL</h3>
+          </div>
+          <button data-id="183" class="copy-btn flex items-center gap-1.5 text-xs text-tx-400 hover:text-ac-400 bg-bg-700 hover:bg-bg-600 px-3 py-1.5 rounded-lg transition" data-copy="curl-quick">
+            <i data-id="184" data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+          </button>
+        </div>
+        <pre data-id="185" id="curl-quick" class="code-font text-xs leading-relaxed text-mg-g bg-bg-900 rounded-xl p-4 overflow-x-auto">curl -X GET \
+  'https://{host}.fa.us2.oraclecloud.com/fscmRestApi/resources/11.13.18.05/invoices' \
+  -H 'Authorization: Bearer YOUR_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json'</pre>
+      </div>
+    </section>
+
+    <!-- RESOURCES TAB -->
+    <section data-id="186" id="tab-resources" class="tab-content hidden space-y-4">
+      <div data-id="187">
+        <h2 data-id="188" class="text-2xl font-bold text-tx-100">API Resources</h2>
+        <p data-id="189" class="text-tx-300 text-sm mt-1"><span data-id="190" id="resource-count" class="text-ac-400 font-semibold tabular-nums">88</span> resources across 10 modules</p>
+      </div>
+
+      <!-- Filters -->
+      <div data-id="191" class="space-y-3">
+        <!-- System pills -->
+        <div data-id="192" class="flex flex-wrap gap-2">
+          <span data-id="193" class="text-[11px] font-medium uppercase tracking-wider text-tx-500 self-center mr-1">System</span>
+          <button data-id="194" class="sys-pill pill-active border rounded-full px-3 py-1 text-xs font-medium transition" data-system="all">All</button>
+          <button data-id="195" class="sys-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-system="Oracle Fusion">Oracle Fusion</button>
+          <button data-id="196" class="sys-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-system="Oracle OIC">Oracle OIC</button>
+        </div>
+        <!-- Method pills -->
+        <div data-id="197" class="flex flex-wrap gap-2">
+          <span data-id="198" class="text-[11px] font-medium uppercase tracking-wider text-tx-500 self-center mr-1">Method</span>
+          <button data-id="199" class="meth-pill pill-active border rounded-full px-3 py-1 text-xs font-medium transition" data-method="all">All</button>
+          <button data-id="200" class="meth-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-method="GET">GET</button>
+          <button data-id="201" class="meth-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-method="POST">POST</button>
+          <button data-id="202" class="meth-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-method="PUT">PUT</button>
+          <button data-id="203" class="meth-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-method="PATCH">PATCH</button>
+          <button data-id="204" class="meth-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-method="DELETE">DELETE</button>
+        </div>
+        <!-- Module pills -->
+        <div data-id="205" class="flex flex-wrap gap-2">
+          <span data-id="206" class="text-[11px] font-medium uppercase tracking-wider text-tx-500 self-center mr-1">Module</span>
+          <button data-id="207" class="mod-pill pill-active border rounded-full px-3 py-1 text-xs font-medium transition" data-module="all">All</button>
+          <button data-id="208" class="mod-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-module="ERP/FSCM">ERP/FSCM</button>
+          <button data-id="209" class="mod-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-module="HCM">HCM</button>
+          <button data-id="210" class="mod-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-module="CX/Sales">CX/Sales</button>
+          <button data-id="211" class="mod-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-module="Common">Common</button>
+          <button data-id="212" class="mod-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-module="Integrations">Integrations</button>
+          <button data-id="213" class="mod-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-module="Connections">Connections</button>
+          <button data-id="214" class="mod-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-module="Packages">Packages</button>
+          <button data-id="215" class="mod-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-module="Monitoring">Monitoring</button>
+          <button data-id="216" class="mod-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-module="B2B/Process">B2B/Process</button>
+          <button data-id="217" class="mod-pill pill-inactive border rounded-full px-3 py-1 text-xs font-medium transition" data-module="Environment">Environment</button>
+        </div>
+        <!-- Search + Export -->
+        <div data-id="218" class="flex flex-col sm:flex-row gap-2">
+          <div data-id="219" class="relative flex-1">
+            <i data-id="220" data-lucide="search" class="w-4 h-4 text-tx-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input data-id="221" id="resource-search" type="text" placeholder="Filter resources…" class="w-full bg-bg-700 border border-bd-700 rounded-lg text-sm text-tx-100 pl-9 pr-4 py-2 placeholder-tx-500 focus:outline-none focus:border-ac-400/50" />
+          </div>
+          <button data-id="222" id="export-csv" class="flex items-center gap-2 bg-bg-700 hover:bg-bg-600 border border-bd-700 text-tx-200 text-sm px-4 py-2 rounded-lg transition flex-shrink-0">
+            <i data-id="223" data-lucide="download" class="w-4 h-4"></i> Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div data-id="224" class="card overflow-hidden">
+        <div data-id="225" class="overflow-x-auto">
+          <table data-id="226" class="w-full text-left text-sm">
+            <thead data-id="227">
+              <tr data-id="228" class="bg-bg-600 text-[11px] font-medium uppercase tracking-wider text-tx-400">
+                <th data-id="229" class="px-4 py-3 cursor-pointer hover:text-tx-200 transition" data-sort="name">Resource <i data-id="230" data-lucide="chevrons-up-down" class="w-3 h-3 inline ml-0.5"></i></th>
+                <th data-id="231" class="px-4 py-3 cursor-pointer hover:text-tx-200 transition hidden lg:table-cell" data-sort="system">System <i data-id="232" data-lucide="chevrons-up-down" class="w-3 h-3 inline ml-0.5"></i></th>
+                <th data-id="233" class="px-4 py-3 cursor-pointer hover:text-tx-200 transition" data-sort="module">Module <i data-id="234" data-lucide="chevrons-up-down" class="w-3 h-3 inline ml-0.5"></i></th>
+                <th data-id="235" class="px-4 py-3 hidden md:table-cell">Version</th>
+                <th data-id="236" class="px-4 py-3">Methods</th>
+                <th data-id="237" class="px-4 py-3 hidden xl:table-cell">Endpoint</th>
+                <th data-id="238" class="px-4 py-3 hidden lg:table-cell">Notes</th>
+                <th data-id="239" class="px-4 py-3 w-10"></th>
+              </tr>
+            </thead>
+            <tbody data-id="240" id="resource-tbody" class="divide-y divide-bd-700"></tbody>
+          </table>
+        </div>
+        <!-- Pagination -->
+        <div data-id="241" class="flex items-center justify-between px-4 py-3 border-t border-bd-700 bg-bg-800">
+          <span data-id="242" id="page-info" class="text-xs text-tx-400 tabular-nums"></span>
+          <div data-id="243" class="flex gap-1">
+            <button data-id="244" id="prev-page" class="px-3 py-1.5 text-xs text-tx-300 bg-bg-700 hover:bg-bg-600 rounded-lg transition disabled:opacity-30 disabled:cursor-not-allowed">Prev</button>
+            <button data-id="245" id="next-page" class="px-3 py-1.5 text-xs text-tx-300 bg-bg-700 hover:bg-bg-600 rounded-lg transition disabled:opacity-30 disabled:cursor-not-allowed">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEMAS TAB -->
+    <section data-id="246" id="tab-schemas" class="tab-content hidden space-y-4">
+      <div data-id="247">
+        <h2 data-id="248" class="text-2xl font-bold text-tx-100">Schemas</h2>
+        <p data-id="249" class="text-tx-300 text-sm mt-1">Field-level detail for resources with deep schema definitions.</p>
+      </div>
+      <div data-id="250" class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+        <div data-id="251" class="relative w-full sm:w-80">
+          <select data-id="252" id="schema-picker" class="w-full bg-bg-700 border border-bd-700 rounded-lg text-sm text-tx-100 px-4 py-2.5 pr-10 appearance-none focus:outline-none focus:border-ac-400/50 cursor-pointer">
+            <option data-id="253" value="">Select a resource schema…</option>
+          </select>
+          <i data-id="254" data-lucide="chevron-down" class="w-4 h-4 text-tx-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+      </div>
+      <div data-id="255" id="schema-detail" class="hidden space-y-4">
+        <div data-id="256" class="card p-5">
+          <div data-id="257" class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 data-id="258" id="schema-title" class="text-xl font-bold text-tx-100 code-font"></h3>
+            <span data-id="259" id="schema-system-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full"></span>
+            <span data-id="260" id="schema-module-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-bg-600 text-tx-300"></span>
+          </div>
+          <div data-id="261" class="flex items-center gap-2 mt-2">
+            <div data-id="262" id="schema-endpoint" class="code-font text-xs text-ac-400 bg-bg-900 rounded-lg px-3 py-1.5 flex-1 break-all"></div>
+            <button data-id="263" id="schema-copy-ep" class="copy-btn flex-shrink-0 text-tx-400 hover:text-ac-400 p-1.5 rounded-lg hover:bg-bg-600 transition" data-copy="schema-endpoint">
+              <i data-id="264" data-lucide="copy" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div data-id="265" class="mt-3 bg-bg-900/60 rounded-lg px-3 py-2 text-xs text-tx-300 flex items-start gap-2">
+            <i data-id="266" data-lucide="shield" class="w-3.5 h-3.5 text-mg-y mt-0.5 flex-shrink-0"></i>
+            <span data-id="267">Requires <span data-id="268" class="text-mg-y font-medium">Authorization</span> header (Bearer token or Basic credentials). Content-Type: application/json.</span>
+          </div>
+        </div>
+        <div data-id="269" class="card overflow-hidden">
+          <div data-id="270" class="overflow-x-auto">
+            <table data-id="271" class="w-full text-left text-sm">
+              <thead data-id="272">
+                <tr data-id="273" class="bg-bg-600 text-[11px] font-medium uppercase tracking-wider text-tx-400">
+                  <th data-id="274" class="px-4 py-3">Field</th>
+                  <th data-id="275" class="px-4 py-3">Type</th>
+                  <th data-id="276" class="px-4 py-3">Required</th>
+                  <th data-id="277" class="px-4 py-3 hidden md:table-cell">Description</th>
+                  <th data-id="278" class="px-4 py-3 hidden lg:table-cell">DB Column / OIC Field</th>
+                </tr>
+              </thead>
+              <tbody data-id="279" id="schema-tbody" class="divide-y divide-bd-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEGRATION MAP TAB -->
+    <section data-id="280" id="tab-integration-map" class="tab-content hidden space-y-6">
+      <div data-id="281">
+        <h2 data-id="282" class="text-2xl font-bold text-tx-100">Integration Map</h2>
+        <p data-id="283" class="text-tx-300 text-sm mt-1">How Oracle Fusion modules and Oracle OIC connect to external systems.</p>
+      </div>
+      <div data-id="284" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="int-map-grid">
+        <!-- Rendered by JS -->
+      </div>
+      <!-- Architecture Guidance -->
+      <div data-id="285" class="card p-5 md:p-6">
+        <div data-id="286" class="flex items-center gap-2 mb-4">
+          <i data-id="287" data-lucide="lightbulb" class="w-5 h-5 text-mg-y"></i>
+          <h3 data-id="288" class="text-lg font-semibold text-tx-100">Architecture Guidance</h3>
+        </div>
+        <div data-id="289" class="grid md:grid-cols-2 gap-4">
+          <div data-id="290" class="bg-bg-900 rounded-xl p-4">
+            <h4 data-id="291" class="text-sm font-semibold text-ac-400 mb-1">API Versioning</h4>
+            <p data-id="292" class="text-xs text-tx-300 leading-relaxed">Fusion uses <span data-id="293" class="code-font text-tx-200">11.13.18.05</span>; OIC uses <span data-id="294" class="code-font text-tx-200">/v1/</span> path. Pin versions in integration URLs.</p>
+          </div>
+          <div data-id="295" class="bg-bg-900 rounded-xl p-4">
+            <h4 data-id="296" class="text-sm font-semibold text-mg-y mb-1">Authentication</h4>
+            <p data-id="297" class="text-xs text-tx-300 leading-relaxed">Prefer OAuth 2.0 IDCS tokens in production; avoid Basic Auth with MFA-enabled accounts.</p>
+          </div>
+          <div data-id="298" class="bg-bg-900 rounded-xl p-4">
+            <h4 data-id="299" class="text-sm font-semibold text-mg-g mb-1">Pagination</h4>
+            <p data-id="300" class="text-xs text-tx-300 leading-relaxed">Fusion uses <span data-id="301" class="code-font text-tx-200">offset</span> + <span data-id="302" class="code-font text-tx-200">limit</span> query params with <span data-id="303" class="code-font text-tx-200">hasMore</span> flag. OIC uses <span data-id="304" class="code-font text-tx-200">offset</span> + <span data-id="305" class="code-font text-tx-200">limit</span>.</p>
+          </div>
+          <div data-id="306" class="bg-bg-900 rounded-xl p-4">
+            <h4 data-id="307" class="text-sm font-semibold text-mg-r mb-1">Error Handling</h4>
+            <p data-id="308" class="text-xs text-tx-300 leading-relaxed">Fusion returns JSON error objects with <span data-id="309" class="code-font text-tx-200">detail</span> and <span data-id="310" class="code-font text-tx-200">o:errorCode</span>. OIC wraps errors in <span data-id="311" class="code-font text-tx-200">errors[]</span> array with <span data-id="312" class="code-font text-tx-200">errorCode</span> and <span data-id="313" class="code-font text-tx-200">errorMessage</span>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE NOTES TAB -->
+    <section data-id="314" id="tab-arch-notes" class="tab-content hidden space-y-6">
+      <div data-id="315">
+        <h2 data-id="316" class="text-2xl font-bold text-tx-100">Architecture Notes</h2>
+        <p data-id="317" class="text-tx-300 text-sm mt-1">Integration patterns, authentication flows, and best practices for Oracle Fusion Cloud & OIC.</p>
+      </div>
+      <div data-id="318" class="grid grid-cols-1 md:grid-cols-2 gap-4" id="arch-notes-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer data-id="319" class="py-6 text-center border-t border-bd-700">
+    <p data-id="320" class="text-xs text-tx-500">Made by Copilot</p>
+  </footer>
+</div>
+
+<script>
+// Guard Lucide
+if(typeof lucide!=="undefined"&&typeof lucide.createIcons==="function"){lucide.createIcons()}
+
+// ============================
+// DATA
+// ============================
+const ALL_RESOURCES=[
+{name:"invoices",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/fscmRestApi/resources/11.13.18.05/invoices",notes:"Supplier invoices in Accounts Payable",hasSchema:true},
+{name:"invoiceLines",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/fscmRestApi/resources/11.13.18.05/invoices/{invoicesUniqID}/child/invoiceLines",notes:"Line-level detail for AP invoices",hasSchema:false},
+{name:"payments",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST"],endpoint:"/fscmRestApi/resources/11.13.18.05/payments",notes:"Outbound payments made to suppliers",hasSchema:true},
+{name:"journals",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/fscmRestApi/resources/11.13.18.05/journals",notes:"General Ledger journal entries",hasSchema:true},
+{name:"journalLines",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST"],endpoint:"/fscmRestApi/resources/11.13.18.05/journals/{journalsUniqID}/child/journalLines",notes:"Individual debit/credit lines on a journal",hasSchema:false},
+{name:"purchaseOrders",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/fscmRestApi/resources/11.13.18.05/purchaseOrders",notes:"Procurement purchase orders",hasSchema:true},
+{name:"purchaseOrderLines",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/fscmRestApi/resources/11.13.18.05/purchaseOrders/{ordersUniqID}/child/lines",notes:"Line items on purchase orders",hasSchema:false},
+{name:"receipts",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST"],endpoint:"/fscmRestApi/resources/11.13.18.05/receipts",notes:"Receiving transactions for PO lines",hasSchema:false},
+{name:"suppliers",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/fscmRestApi/resources/11.13.18.05/suppliers",notes:"Supplier master records in Procurement",hasSchema:true},
+{name:"supplierSites",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/fscmRestApi/resources/11.13.18.05/suppliers/{SupplierId}/child/sites",notes:"Site-level address and payment terms for suppliers",hasSchema:false},
+{name:"expenseReports",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/fscmRestApi/resources/11.13.18.05/expenseReports",notes:"Employee expense reports in OIE",hasSchema:true},
+{name:"expenseItems",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/fscmRestApi/resources/11.13.18.05/expenseReports/{expReportUniqID}/child/expenseItems",notes:"Line-level expense items on a report",hasSchema:false},
+{name:"receivables",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST"],endpoint:"/fscmRestApi/resources/11.13.18.05/receivablesInvoices",notes:"AR invoices billed to customers",hasSchema:false},
+{name:"budgets",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/fscmRestApi/resources/11.13.18.05/budgets",notes:"Budget control periods and allocations in GL",hasSchema:false},
+{name:"assets",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/fscmRestApi/resources/11.13.18.05/assets",notes:"Fixed asset records in Oracle Assets",hasSchema:false},
+{name:"projects",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/fscmRestApi/resources/11.13.18.05/projects",notes:"Project definitions in PPM",hasSchema:false},
+{name:"projectTasks",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/fscmRestApi/resources/11.13.18.05/projects/{ProjectId}/child/tasks",notes:"WBS tasks under a project",hasSchema:false},
+{name:"shipments",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST"],endpoint:"/fscmRestApi/resources/11.13.18.05/shipments",notes:"Outbound shipment headers in SCM",hasSchema:false},
+{name:"inventoryTransactions",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST"],endpoint:"/fscmRestApi/resources/11.13.18.05/inventoryTransactions",notes:"Inventory movement transactions",hasSchema:false},
+{name:"costingItems",system:"Oracle Fusion",module:"ERP/FSCM",version:"11.13.18.05",methods:["GET","GET/{id}"],endpoint:"/fscmRestApi/resources/11.13.18.05/costingItems",notes:"Item cost records in Supply Chain Cost Mgmt",hasSchema:false},
+{name:"workers",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/hcmRestApi/resources/11.13.18.05/workers",notes:"Employee and contingent worker records",hasSchema:true},
+{name:"workerAssignments",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/hcmRestApi/resources/11.13.18.05/workers/{workersUniqID}/child/assignments",notes:"Employment assignment lines for workers",hasSchema:false},
+{name:"empositions",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}"],endpoint:"/hcmRestApi/resources/11.13.18.05/empositions",notes:"Position definitions and grading structures",hasSchema:false},
+{name:"absences",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/hcmRestApi/resources/11.13.18.05/absences",notes:"Employee absence and leave records",hasSchema:true},
+{name:"payrollflows",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST"],endpoint:"/hcmRestApi/resources/11.13.18.05/payrollFlows",notes:"Payroll flow definitions and submissions",hasSchema:false},
+{name:"payslips",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}"],endpoint:"/hcmRestApi/resources/11.13.18.05/paySlips",notes:"Employee payslip records",hasSchema:false},
+{name:"salaries",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/hcmRestApi/resources/11.13.18.05/salaries",notes:"Salary component records for workers",hasSchema:false},
+{name:"jobRequisitions",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/hcmRestApi/resources/11.13.18.05/jobRequisitions",notes:"Open job requisitions in Recruiting",hasSchema:true},
+{name:"jobApplications",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/hcmRestApi/resources/11.13.18.05/jobApplications",notes:"Candidate job applications in Recruiting",hasSchema:false},
+{name:"candidates",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/hcmRestApi/resources/11.13.18.05/candidates",notes:"Candidate profiles in Oracle Recruiting",hasSchema:false},
+{name:"performanceDocuments",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/hcmRestApi/resources/11.13.18.05/performanceDocuments",notes:"Employee performance review documents",hasSchema:false},
+{name:"goalPlans",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/hcmRestApi/resources/11.13.18.05/goalPlans",notes:"Employee goal plans in Talent Management",hasSchema:false},
+{name:"checklistTasks",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/hcmRestApi/resources/11.13.18.05/checklistTasks",notes:"Onboarding/offboarding checklist tasks",hasSchema:false},
+{name:"benefits",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}"],endpoint:"/hcmRestApi/resources/11.13.18.05/benefitsEnrollments",notes:"Employee benefit enrollments",hasSchema:false},
+{name:"timeCards",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/hcmRestApi/resources/11.13.18.05/timeCards",notes:"Worker time card records for payroll",hasSchema:false},
+{name:"personas",system:"Oracle Fusion",module:"HCM",version:"11.13.18.05",methods:["GET","GET/{id}"],endpoint:"/hcmRestApi/resources/11.13.18.05/personas",notes:"Person information (photo, contact, identifiers)",hasSchema:false},
+{name:"accounts",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/crmRestApi/resources/11.13.18.05/accounts",notes:"Customer account (organization) records in CX Sales",hasSchema:true},
+{name:"contacts",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/crmRestApi/resources/11.13.18.05/contacts",notes:"Individual contact records linked to accounts",hasSchema:true},
+{name:"opportunities",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/crmRestApi/resources/11.13.18.05/opportunities",notes:"Sales opportunity pipeline records",hasSchema:true},
+{name:"opportunityRevenues",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/crmRestApi/resources/11.13.18.05/opportunities/{oppId}/child/revenues",notes:"Revenue lines on opportunity records",hasSchema:false},
+{name:"leads",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/crmRestApi/resources/11.13.18.05/leads",notes:"Marketing and sales leads",hasSchema:false},
+{name:"activities",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/crmRestApi/resources/11.13.18.05/activities",notes:"Sales activities: calls, meetings, tasks",hasSchema:false},
+{name:"serviceRequests",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/crmRestApi/resources/11.13.18.05/serviceRequests",notes:"Customer service request (SR) records",hasSchema:true},
+{name:"serviceRequestMessages",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST"],endpoint:"/crmRestApi/resources/11.13.18.05/serviceRequests/{srId}/child/messages",notes:"Message threads on service requests",hasSchema:false},
+{name:"categories",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/crmRestApi/resources/11.13.18.05/categories",notes:"Service object category groupings for SRs and knowledge",hasSchema:false},
+{name:"products",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}"],endpoint:"/crmRestApi/resources/11.13.18.05/products",notes:"Product catalog items for opportunity revenue lines",hasSchema:false},
+{name:"territories",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}"],endpoint:"/crmRestApi/resources/11.13.18.05/territories",notes:"Sales territory definitions",hasSchema:false},
+{name:"salesQuotas",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/crmRestApi/resources/11.13.18.05/salesQuotas",notes:"Sales quota targets assigned to reps/territories",hasSchema:false},
+{name:"households",system:"Oracle Fusion",module:"CX/Sales",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/crmRestApi/resources/11.13.18.05/households",notes:"Household groupings of individual contacts",hasSchema:false},
+{name:"users",system:"Oracle Fusion",module:"Common",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/commonApi/resources/11.13.18.05/users",notes:"Application user accounts and credentials",hasSchema:true},
+{name:"roles",system:"Oracle Fusion",module:"Common",version:"11.13.18.05",methods:["GET","GET/{id}","POST","DELETE"],endpoint:"/commonApi/resources/11.13.18.05/roles",notes:"Security roles and privileges",hasSchema:false},
+{name:"userRoles",system:"Oracle Fusion",module:"Common",version:"11.13.18.05",methods:["GET","POST","DELETE"],endpoint:"/commonApi/resources/11.13.18.05/users/{userId}/child/roles",notes:"Role assignments on user records",hasSchema:false},
+{name:"lookups",system:"Oracle Fusion",module:"Common",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/commonApi/resources/11.13.18.05/lookups",notes:"Application lookup type definitions",hasSchema:false},
+{name:"lookupValues",system:"Oracle Fusion",module:"Common",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH","DELETE"],endpoint:"/commonApi/resources/11.13.18.05/lookups/{LookupType}/child/lookupValues",notes:"Individual values within a lookup type",hasSchema:false},
+{name:"flexfieldValueSets",system:"Oracle Fusion",module:"Common",version:"11.13.18.05",methods:["GET","GET/{id}","POST","PATCH"],endpoint:"/commonApi/resources/11.13.18.05/flexfieldValueSets",notes:"Descriptive flexfield value sets",hasSchema:false},
+{name:"attachmentCategories",system:"Oracle Fusion",module:"Common",version:"11.13.18.05",methods:["GET","GET/{id}"],endpoint:"/commonApi/resources/11.13.18.05/attachmentCategories",notes:"Categories for document attachments",hasSchema:false},
+{name:"setupData",system:"Oracle Fusion",module:"Common",version:"11.13.18.05",methods:["GET","POST"],endpoint:"/commonApi/resources/11.13.18.05/setupData",notes:"Export/import setup data for offerings and functional areas",hasSchema:false},
+{name:"integrations",system:"Oracle OIC",module:"Integrations",version:"v1",methods:["GET","GET/{id}","POST","PUT","DELETE"],endpoint:"/ic/api/integration/v1/integrations",notes:"Retrieve, import, export, and delete integration definitions",hasSchema:true},
+{name:"integrations/activate",system:"Oracle OIC",module:"Integrations",version:"v1",methods:["POST"],endpoint:"/ic/api/integration/v1/integrations/{code}/{version}/activate",notes:"Activate an integration flow",hasSchema:false},
+{name:"integrations/deactivate",system:"Oracle OIC",module:"Integrations",version:"v1",methods:["POST"],endpoint:"/ic/api/integration/v1/integrations/{code}/{version}/deactivate",notes:"Deactivate an active integration flow",hasSchema:false},
+{name:"integrations/run",system:"Oracle OIC",module:"Integrations",version:"v1",methods:["POST"],endpoint:"/ic/api/integration/v1/integrations/{code}/{version}/schedulenow",notes:"Trigger a scheduled integration to run immediately",hasSchema:false},
+{name:"integrations/import",system:"Oracle OIC",module:"Integrations",version:"v1",methods:["POST","PUT"],endpoint:"/ic/api/integration/v1/integrations/import",notes:"Import (add or replace) an integration IAR file",hasSchema:false},
+{name:"integrations/export",system:"Oracle OIC",module:"Integrations",version:"v1",methods:["GET"],endpoint:"/ic/api/integration/v1/integrations/{code}/{version}",notes:"Export an integration as IAR archive",hasSchema:false},
+{name:"integrations/schedule",system:"Oracle OIC",module:"Integrations",version:"v1",methods:["GET","PUT"],endpoint:"/ic/api/integration/v1/integrations/{code}/{version}/schedule",notes:"Retrieve or update a scheduled integration's schedule",hasSchema:false},
+{name:"integrations/scheduleState",system:"Oracle OIC",module:"Integrations",version:"v1",methods:["GET"],endpoint:"/ic/api/integration/v1/integrations/{code}/{version}/schedule/state/{id}",notes:"Fetch ESS job submission status for a scheduled run",hasSchema:false},
+{name:"connections",system:"Oracle OIC",module:"Connections",version:"v1",methods:["GET","GET/{id}","PUT","DELETE"],endpoint:"/ic/api/integration/v1/connections",notes:"Retrieve, update, and delete adapter connections",hasSchema:true},
+{name:"connections/test",system:"Oracle OIC",module:"Connections",version:"v1",methods:["POST"],endpoint:"/ic/api/integration/v1/connections/{code}/test",notes:"Test the connectivity of a connection",hasSchema:false},
+{name:"connections/attachments",system:"Oracle OIC",module:"Connections",version:"v1",methods:["GET","POST","DELETE"],endpoint:"/ic/api/integration/v1/connections/{code}/attachments",notes:"Manage file attachments (certificates, wallet) on a connection",hasSchema:false},
+{name:"packages",system:"Oracle OIC",module:"Packages",version:"v1",methods:["GET","GET/{id}","DELETE"],endpoint:"/ic/api/integration/v1/packages",notes:"Retrieve and delete integration packages",hasSchema:false},
+{name:"packages/import",system:"Oracle OIC",module:"Packages",version:"v1",methods:["POST"],endpoint:"/ic/api/integration/v1/packages/import",notes:"Import (add) a package archive",hasSchema:false},
+{name:"packages/export",system:"Oracle OIC",module:"Packages",version:"v1",methods:["GET"],endpoint:"/ic/api/integration/v1/packages/{packagename}/export",notes:"Export a package as a downloadable archive",hasSchema:false},
+{name:"monitoring/integrations",system:"Oracle OIC",module:"Monitoring",version:"v1",methods:["GET"],endpoint:"/ic/api/integration/v1/monitoring/integrations",notes:"Retrieve aggregated integration instance monitoring metrics",hasSchema:true},
+{name:"monitoring/integration",system:"Oracle OIC",module:"Monitoring",version:"v1",methods:["GET"],endpoint:"/ic/api/integration/v1/monitoring/integrations/{id}",notes:"Retrieve metrics for a single integration instance",hasSchema:false},
+{name:"monitoring/logs",system:"Oracle OIC",module:"Monitoring",version:"v1",methods:["GET"],endpoint:"/ic/api/integration/v1/monitoring/logs",notes:"Retrieve the integration monitoring log entries",hasSchema:false},
+{name:"monitoring/logs/export",system:"Oracle OIC",module:"Monitoring",version:"v1",methods:["GET"],endpoint:"/ic/api/integration/v1/monitoring/logs/export",notes:"Export monitoring logs as a downloadable file",hasSchema:false},
+{name:"monitoring/errors",system:"Oracle OIC",module:"Monitoring",version:"v1",methods:["GET"],endpoint:"/ic/api/integration/v1/monitoring/errors",notes:"Retrieve failed integration instance error details",hasSchema:false},
+{name:"monitoring/instances",system:"Oracle OIC",module:"Monitoring",version:"v1",methods:["GET","GET/{id}"],endpoint:"/ic/api/integration/v1/monitoring/instances",notes:"Flow instance execution records",hasSchema:false},
+{name:"b2b/documents",system:"Oracle OIC",module:"B2B/Process",version:"v1",methods:["GET","GET/{id}","POST","DELETE"],endpoint:"/ic/api/b2b/v1/b2bdocuments",notes:"B2B document definitions (EDI, HL7, etc.)",hasSchema:false},
+{name:"b2b/schemas",system:"Oracle OIC",module:"B2B/Process",version:"v1",methods:["GET","GET/{id}","POST","DELETE"],endpoint:"/ic/api/b2b/v1/schemas",notes:"B2B message schema definitions",hasSchema:false},
+{name:"b2b/documents/clone",system:"Oracle OIC",module:"B2B/Process",version:"v1",methods:["POST"],endpoint:"/ic/api/b2b/v1/b2bdocuments/{documentId}/clone",notes:"Clone an existing B2B document definition",hasSchema:false},
+{name:"process/instances",system:"Oracle OIC",module:"B2B/Process",version:"v1",methods:["GET","GET/{id}"],endpoint:"/ic/api/process/v1/instances",notes:"Retrieve process application instance records",hasSchema:true},
+{name:"process/tasks",system:"Oracle OIC",module:"B2B/Process",version:"v1",methods:["GET","GET/{id}","POST","PUT"],endpoint:"/ic/api/process/v1/tasks",notes:"Human workflow task records in process flows",hasSchema:false},
+{name:"process/applications",system:"Oracle OIC",module:"B2B/Process",version:"v1",methods:["GET","GET/{id}"],endpoint:"/ic/api/process/v1/applications",notes:"Deployed process application definitions",hasSchema:false},
+{name:"process/identities",system:"Oracle OIC",module:"B2B/Process",version:"v1",methods:["GET"],endpoint:"/ic/api/process/v1/identities",notes:"User and role identity records for process",hasSchema:false},
+{name:"process/analytics",system:"Oracle OIC",module:"B2B/Process",version:"v1",methods:["GET"],endpoint:"/ic/api/process/v1/analyticsdataobjects",notes:"Process analytics data objects for reporting",hasSchema:false},
+{name:"environment/corsdomains",system:"Oracle OIC",module:"Environment",version:"v1",methods:["GET","POST","PUT"],endpoint:"/ic/api/integration/v1/environment/corsdomains",notes:"Manage allowed CORS origins for cross-domain API access",hasSchema:false},
+{name:"environment/properties",system:"Oracle OIC",module:"Environment",version:"v1",methods:["GET","PUT"],endpoint:"/ic/api/integration/v1/environment/properties",notes:"Environment-level configuration properties",hasSchema:false},
+{name:"lookups (OIC)",system:"Oracle OIC",module:"Environment",version:"v1",methods:["GET"],endpoint:"/ic/api/integration/v1/lookups",notes:"Retrieve integration lookup table definitions",hasSchema:false}
+];
+
+// SCHEMAS
+const SCHEMAS={
+invoices:{system:"Oracle Fusion",module:"ERP/FSCM",endpoint:"/fscmRestApi/resources/11.13.18.05/invoices",fields:[
+{f:"InvoiceId",t:"number",r:"PK",d:"Unique invoice identifier",c:"INVOICE_ID"},
+{f:"InvoiceNum",t:"string",r:"required",d:"Invoice number (supplier reference)",c:"INVOICE_NUM"},
+{f:"InvoiceDate",t:"date",r:"required",d:"Date on the supplier invoice",c:"INVOICE_DATE"},
+{f:"InvoiceAmount",t:"number",r:"required",d:"Total invoice amount",c:"INVOICE_AMOUNT"},
+{f:"InvoiceCurrencyCode",t:"string",r:"required",d:"ISO currency code (e.g. USD)",c:"INVOICE_CURRENCY_CODE"},
+{f:"VendorId",t:"number",r:"required",d:"FK to supplier (vendors table)",c:"VENDOR_ID"},
+{f:"VendorSiteId",t:"number",r:"required",d:"FK to supplier site",c:"VENDOR_SITE_ID"},
+{f:"Description",t:"string",r:"optional",d:"Invoice description/memo",c:"DESCRIPTION"},
+{f:"PaymentTerms",t:"string",r:"optional",d:"Payment terms code (NET30, etc.)",c:"TERMS_NAME"},
+{f:"PaymentMethodCode",t:"string",r:"optional",d:"Payment method (CHECK, EFT, WIRE)",c:"PAYMENT_METHOD_CODE"},
+{f:"GlDate",t:"date",r:"optional",d:"GL accounting date",c:"GL_DATE"},
+{f:"DueDate",t:"date",r:"optional",d:"Payment due date",c:"PAYMENT_DUE_DATE"},
+{f:"Status",t:"string",r:"optional",d:"Approval status (APPROVED, NEEDS_REVALIDATION)",c:"WFAPPROVAL_STATUS"},
+{f:"CreatedBy",t:"string",r:"optional",d:"Audit: creating user",c:"CREATED_BY"},
+{f:"CreationDate",t:"datetime",r:"optional",d:"Audit: creation timestamp",c:"CREATION_DATE"}
+]},
+payments:{system:"Oracle Fusion",module:"ERP/FSCM",endpoint:"/fscmRestApi/resources/11.13.18.05/payments",fields:[
+{f:"PaymentId",t:"number",r:"PK",d:"Unique payment identifier",c:"PAYMENT_ID"},
+{f:"PaymentDate",t:"date",r:"required",d:"Date payment was issued",c:"PAYMENT_DATE"},
+{f:"PaymentAmount",t:"number",r:"required",d:"Total payment amount",c:"PAYMENT_AMOUNT"},
+{f:"PaymentCurrencyCode",t:"string",r:"required",d:"Payment currency (ISO)",c:"PAYMENT_CURRENCY_CODE"},
+{f:"PaymentMethodCode",t:"string",r:"required",d:"Method: CHECK, EFT, WIRE",c:"PAYMENT_METHOD_CODE"},
+{f:"VendorId",t:"number",r:"required",d:"FK to supplier",c:"VENDOR_ID"},
+{f:"VendorSiteId",t:"number",r:"required",d:"FK to supplier site",c:"VENDOR_SITE_ID"},
+{f:"CheckNumber",t:"string",r:"optional",d:"Check or reference number",c:"CHECK_NUMBER"},
+{f:"Status",t:"string",r:"optional",d:"Payment status (NEGOTIABLE, CLEARED, VOID)",c:"STATUS_CODE"},
+{f:"PaymentGroupName",t:"string",r:"optional",d:"Payment batch group name",c:"PAYMENT_BATCH_NAME"},
+{f:"CreatedBy",t:"string",r:"optional",d:"Audit: creating user",c:"CREATED_BY"},
+{f:"CreationDate",t:"datetime",r:"optional",d:"Audit: creation timestamp",c:"CREATION_DATE"}
+]},
+journals:{system:"Oracle Fusion",module:"ERP/FSCM",endpoint:"/fscmRestApi/resources/11.13.18.05/journals",fields:[
+{f:"JournalEntryId",t:"number",r:"PK",d:"Unique journal batch/entry ID",c:"JE_HEADER_ID"},
+{f:"JournalName",t:"string",r:"required",d:"Journal entry name",c:"NAME"},
+{f:"JournalSource",t:"string",r:"required",d:"Source of journal (Manual, Payables, etc.)",c:"JE_SOURCE"},
+{f:"JournalCategory",t:"string",r:"required",d:"Accounting category",c:"JE_CATEGORY"},
+{f:"AccountingDate",t:"date",r:"required",d:"GL accounting date",c:"DEFAULT_EFFECTIVE_DATE"},
+{f:"CurrencyCode",t:"string",r:"required",d:"Journal currency (ISO)",c:"CURRENCY_CODE"},
+{f:"LedgerId",t:"number",r:"required",d:"FK to ledger",c:"LEDGER_ID"},
+{f:"Status",t:"string",r:"optional",d:"Posting status (UNPOSTED, POSTED)",c:"STATUS"},
+{f:"Description",t:"string",r:"optional",d:"Journal description",c:"DESCRIPTION"},
+{f:"BatchName",t:"string",r:"optional",d:"Batch grouping name",c:"BATCH_NAME"},
+{f:"JournalLines",t:"array",r:"optional",d:"Array of debit/credit line objects",c:"—"},
+{f:"CreatedBy",t:"string",r:"optional",d:"Audit: creating user",c:"CREATED_BY"}
+]},
+purchaseOrders:{system:"Oracle Fusion",module:"ERP/FSCM",endpoint:"/fscmRestApi/resources/11.13.18.05/purchaseOrders",fields:[
+{f:"POHeaderId",t:"number",r:"PK",d:"Unique PO header identifier",c:"PO_HEADER_ID"},
+{f:"OrderNumber",t:"string",r:"required",d:"PO number (user-facing)",c:"SEGMENT1"},
+{f:"OrderType",t:"string",r:"required",d:"PO type: STANDARD, BLANKET, CONTRACT",c:"TYPE_LOOKUP_CODE"},
+{f:"Status",t:"string",r:"required",d:"PO status: OPEN, CLOSED, CANCELLED",c:"STATUS"},
+{f:"SupplierId",t:"number",r:"required",d:"FK to supplier (vendors)",c:"VENDOR_ID"},
+{f:"SupplierSiteId",t:"number",r:"required",d:"FK to supplier site",c:"VENDOR_SITE_ID"},
+{f:"BuyerId",t:"number",r:"optional",d:"FK to buyer (employee)",c:"AGENT_ID"},
+{f:"CurrencyCode",t:"string",r:"required",d:"Currency for the PO",c:"CURRENCY_CODE"},
+{f:"Description",t:"string",r:"optional",d:"PO description/header note",c:"COMMENTS"},
+{f:"BUName",t:"string",r:"optional",d:"Procurement Business Unit",c:"ORG_ID"},
+{f:"CreationDate",t:"datetime",r:"optional",d:"Audit: creation timestamp",c:"CREATION_DATE"}
+]},
+suppliers:{system:"Oracle Fusion",module:"ERP/FSCM",endpoint:"/fscmRestApi/resources/11.13.18.05/suppliers",fields:[
+{f:"SupplierId",t:"number",r:"PK",d:"Unique supplier identifier",c:"VENDOR_ID"},
+{f:"SupplierName",t:"string",r:"required",d:"Supplier legal name",c:"VENDOR_NAME"},
+{f:"SupplierNumber",t:"string",r:"required",d:"Supplier number (user-facing code)",c:"SEGMENT1"},
+{f:"SupplierType",t:"string",r:"optional",d:"VENDOR, EMPLOYEE, etc.",c:"VENDOR_TYPE_LOOKUP_CODE"},
+{f:"TaxRegistrationNumber",t:"string",r:"optional",d:"Tax/VAT registration number",c:"VAT_REGISTRATION_NUM"},
+{f:"PaymentTerms",t:"string",r:"optional",d:"Default payment terms code",c:"TERMS_NAME"},
+{f:"PaymentMethodCode",t:"string",r:"optional",d:"Default payment method",c:"PAYMENT_METHOD_CODE"},
+{f:"Status",t:"string",r:"optional",d:"Active/Inactive",c:"ENABLED_FLAG"},
+{f:"CreatedBy",t:"string",r:"optional",d:"Audit: creating user",c:"CREATED_BY"}
+]},
+expenseReports:{system:"Oracle Fusion",module:"ERP/FSCM",endpoint:"/fscmRestApi/resources/11.13.18.05/expenseReports",fields:[
+{f:"ExpenseReportId",t:"number",r:"PK",d:"Unique expense report ID",c:"REPORT_HEADER_ID"},
+{f:"ReportNumber",t:"string",r:"required",d:"Report number",c:"EXPENSE_NUMBER"},
+{f:"EmployeeId",t:"number",r:"required",d:"FK to employee/person",c:"PERSON_ID"},
+{f:"ReportDate",t:"date",r:"required",d:"Date report was submitted",c:"REPORT_SUBMIT_DATE"},
+{f:"TotalAmount",t:"number",r:"required",d:"Total claimed amount",c:"TOTAL"},
+{f:"CurrencyCode",t:"string",r:"required",d:"Report currency",c:"DEFAULT_CURRENCY_CODE"},
+{f:"Purpose",t:"string",r:"optional",d:"Business purpose description",c:"DESCRIPTION"},
+{f:"Status",t:"string",r:"optional",d:"Approval status code",c:"REPORT_STATUS_CODE"},
+{f:"ApprovedByPersonId",t:"number",r:"optional",d:"FK to approving manager",c:"APPROVER_PERSON_ID"},
+{f:"LastUpdateDate",t:"datetime",r:"optional",d:"Audit: last update timestamp",c:"LAST_UPDATE_DATE"}
+]},
+workers:{system:"Oracle Fusion",module:"HCM",endpoint:"/hcmRestApi/resources/11.13.18.05/workers",fields:[
+{f:"PersonId",t:"number",r:"PK",d:"Unique person/worker identifier",c:"PERSON_ID"},
+{f:"PersonNumber",t:"string",r:"required",d:"Worker number (employee ID)",c:"PERSON_NUMBER"},
+{f:"FirstName",t:"string",r:"required",d:"Legal first name",c:"FIRST_NAME"},
+{f:"LastName",t:"string",r:"required",d:"Legal last name",c:"LAST_NAME"},
+{f:"PreferredName",t:"string",r:"optional",d:"Preferred/display name",c:"KNOWN_AS"},
+{f:"DateOfBirth",t:"date",r:"optional",d:"Worker date of birth",c:"DATE_OF_BIRTH"},
+{f:"NationalIdentifier",t:"string",r:"optional",d:"SSN/NI (masked)",c:"NATIONAL_IDENTIFIER"},
+{f:"WorkerType",t:"string",r:"required",d:"EMPLOYEE, CWK, PENDING_WORKER",c:"WORKER_TYPE"},
+{f:"HireDate",t:"date",r:"required",d:"Original hire/start date",c:"ORIGINAL_DATE_OF_HIRE"},
+{f:"AssignmentStatus",t:"string",r:"optional",d:"Active/Inactive assignment",c:"ASSIGNMENT_STATUS_TYPE"},
+{f:"BusinessUnit",t:"string",r:"optional",d:"FK to business unit",c:"BU_NAME"},
+{f:"Department",t:"string",r:"optional",d:"FK to department",c:"DEPARTMENT_NAME"},
+{f:"Job",t:"string",r:"optional",d:"FK to job definition",c:"JOB_CODE"},
+{f:"Location",t:"string",r:"optional",d:"Work location name",c:"LOCATION_NAME"},
+{f:"Manager",t:"string",r:"optional",d:"FK to line manager",c:"MANAGER_ASSIGNMENT_ID"},
+{f:"CreatedBy",t:"string",r:"optional",d:"Audit: creating user",c:"CREATED_BY"}
+]},
+absences:{system:"Oracle Fusion",module:"HCM",endpoint:"/hcmRestApi/resources/11.13.18.05/absences",fields:[
+{f:"AbsenceId",t:"number",r:"PK",d:"Unique absence entry ID",c:"ABSENCE_ENTRY_ID"},
+{f:"PersonId",t:"number",r:"required",d:"FK to worker",c:"PERSON_ID"},
+{f:"AbsenceTypeId",t:"number",r:"required",d:"FK to absence type",c:"ABSENCE_TYPE_ID"},
+{f:"StartDate",t:"date",r:"required",d:"Absence start date",c:"START_DATE"},
+{f:"EndDate",t:"date",r:"optional",d:"Absence end date",c:"END_DATE"},
+{f:"StartDateDuration",t:"number",r:"optional",d:"Partial day start (0.5, 1)",c:"START_DATE_DURATION"},
+{f:"EndDateDuration",t:"number",r:"optional",d:"Partial day end",c:"END_DATE_DURATION"},
+{f:"DurationDays",t:"number",r:"optional",d:"Total absence duration in days",c:"DURATION"},
+{f:"ApprovalStatus",t:"string",r:"optional",d:"APPROVED, AWAITING_APPROVAL, REJECTED",c:"APPROVAL_STATUS"},
+{f:"Reason",t:"string",r:"optional",d:"Absence reason code",c:"REASON_ID"},
+{f:"Comments",t:"string",r:"optional",d:"Notes on the absence",c:"ADMINISTRATOR_COMMENTS"}
+]},
+jobRequisitions:{system:"Oracle Fusion",module:"HCM",endpoint:"/hcmRestApi/resources/11.13.18.05/jobRequisitions",fields:[
+{f:"RequisitionId",t:"number",r:"PK",d:"Unique requisition identifier",c:"REQUISITION_ID"},
+{f:"RequisitionNumber",t:"string",r:"required",d:"User-facing requisition number",c:"REQUISITION_NUMBER"},
+{f:"RequisitionTitle",t:"string",r:"required",d:"Job title being hired for",c:"REQUISITION_TITLE"},
+{f:"Status",t:"string",r:"required",d:"OPEN, CLOSED, CANCELLED, DRAFT",c:"PHASE_CODE"},
+{f:"HiringManagerId",t:"number",r:"optional",d:"FK to hiring manager person",c:"HIRING_MANAGER_ID"},
+{f:"RecruiterPersonId",t:"number",r:"optional",d:"FK to recruiter",c:"RECRUITER_PERSON_ID"},
+{f:"TargetHireDate",t:"date",r:"optional",d:"Intended start date for hire",c:"TARGET_HIRE_DATE"},
+{f:"NumberOfOpenings",t:"number",r:"optional",d:"Number of positions to fill",c:"NUMBER_OF_OPENINGS"},
+{f:"BusinessUnitId",t:"number",r:"optional",d:"FK to business unit",c:"BUSINESS_UNIT_ID"},
+{f:"JobFamilyId",t:"number",r:"optional",d:"FK to job family",c:"JOB_FAMILY_ID"},
+{f:"CreationDate",t:"datetime",r:"optional",d:"Audit: creation timestamp",c:"CREATION_DATE"}
+]},
+accounts:{system:"Oracle Fusion",module:"CX/Sales",endpoint:"/crmRestApi/resources/11.13.18.05/accounts",fields:[
+{f:"PartyId",t:"number",r:"PK",d:"Unique account (party) identifier",c:"PARTY_ID"},
+{f:"PartyNumber",t:"string",r:"required",d:"Account number",c:"PARTY_NUMBER"},
+{f:"PartyName",t:"string",r:"required",d:"Account/organization name",c:"PARTY_NAME"},
+{f:"Type",t:"string",r:"optional",d:"ORGANIZATION",c:"PARTY_TYPE"},
+{f:"Industry",t:"string",r:"optional",d:"Industry classification",c:"PRIMARY_INDUSTRY_CODE"},
+{f:"AnnualRevenue",t:"number",r:"optional",d:"Annual revenue estimate",c:"ANNUAL_REVENUE"},
+{f:"NumberOfEmployees",t:"number",r:"optional",d:"Employee headcount",c:"NUMBER_OF_EMPLOYEES"},
+{f:"OwnerPartyId",t:"number",r:"optional",d:"FK to owner sales rep",c:"OWNER_PARTY_ID"},
+{f:"PrimaryContactId",t:"number",r:"optional",d:"FK to primary contact",c:"PRIMARY_CONTACT_ID"},
+{f:"Website",t:"string",r:"optional",d:"Corporate website URL",c:"URL"},
+{f:"Status",t:"string",r:"optional",d:"Account status (ACTIVE, INACTIVE)",c:"STATUS"},
+{f:"CreatedBy",t:"string",r:"optional",d:"Audit: creating user",c:"CREATED_BY"}
+]},
+contacts:{system:"Oracle Fusion",module:"CX/Sales",endpoint:"/crmRestApi/resources/11.13.18.05/contacts",fields:[
+{f:"PartyId",t:"number",r:"PK",d:"Unique contact (person party) identifier",c:"PARTY_ID"},
+{f:"PartyNumber",t:"string",r:"required",d:"Contact number",c:"PARTY_NUMBER"},
+{f:"FirstName",t:"string",r:"required",d:"Contact first name",c:"FIRST_NAME"},
+{f:"LastName",t:"string",r:"required",d:"Contact last name",c:"LAST_NAME"},
+{f:"AccountId",t:"number",r:"optional",d:"FK to parent account",c:"ACCOUNT_ID"},
+{f:"JobTitle",t:"string",r:"optional",d:"Contact job title",c:"JOB_TITLE"},
+{f:"Email",t:"string",r:"optional",d:"Primary email address",c:"EMAIL_ADDRESS"},
+{f:"Phone",t:"string",r:"optional",d:"Primary phone number",c:"PHONE_NUMBER"},
+{f:"CreatedBy",t:"string",r:"optional",d:"Audit: creating user",c:"CREATED_BY"}
+]},
+opportunities:{system:"Oracle Fusion",module:"CX/Sales",endpoint:"/crmRestApi/resources/11.13.18.05/opportunities",fields:[
+{f:"OpportunityId",t:"number",r:"PK",d:"Unique opportunity identifier",c:"OPP_ID"},
+{f:"Name",t:"string",r:"required",d:"Opportunity name",c:"NAME"},
+{f:"AccountId",t:"number",r:"required",d:"FK to account (party)",c:"CUSTOMER_ID"},
+{f:"Status",t:"string",r:"required",d:"Pipeline status: OPEN, WON, LOST",c:"STATUS_CODE"},
+{f:"CloseDate",t:"date",r:"required",d:"Expected or actual close date",c:"CLOSE_DATE"},
+{f:"Amount",t:"number",r:"optional",d:"Expected total opportunity value",c:"REVENUE_AMOUNT"},
+{f:"CurrencyCode",t:"string",r:"optional",d:"Opportunity currency",c:"CURRENCY_CODE"},
+{f:"SalesStage",t:"string",r:"optional",d:"Sales stage name",c:"SALES_STAGE_NAME"},
+{f:"WinProbability",t:"number",r:"optional",d:"Win probability %",c:"WIN_PROBABILITY"},
+{f:"OwnerId",t:"number",r:"optional",d:"FK to owner sales rep",c:"RESOURCE_ID"},
+{f:"Description",t:"string",r:"optional",d:"Opportunity notes",c:"DESCRIPTION"},
+{f:"ForecastCategoryCode",t:"string",r:"optional",d:"Forecast category: PIPELINE, BEST_CASE, COMMIT",c:"FORECAST_CATEGORY_CODE"},
+{f:"CreationDate",t:"datetime",r:"optional",d:"Audit: creation timestamp",c:"CREATION_DATE"}
+]},
+serviceRequests:{system:"Oracle Fusion",module:"CX/Sales",endpoint:"/crmRestApi/resources/11.13.18.05/serviceRequests",fields:[
+{f:"SrId",t:"number",r:"PK",d:"Unique service request identifier",c:"SR_ID"},
+{f:"SrNumber",t:"string",r:"required",d:"SR number (user-facing)",c:"INCIDENT_NUMBER"},
+{f:"Title",t:"string",r:"required",d:"SR summary/title",c:"SUMMARY"},
+{f:"Status",t:"string",r:"required",d:"SR status: OPEN, PENDING, CLOSED",c:"INCIDENT_STATUS_ID"},
+{f:"Severity",t:"string",r:"optional",d:"Severity: 1-CRITICAL, 2-HIGH, 3-MEDIUM, 4-LOW",c:"INCIDENT_URGENCY_ID"},
+{f:"AccountId",t:"number",r:"optional",d:"FK to customer account",c:"CUST_ACCOUNT_ID"},
+{f:"ContactId",t:"number",r:"optional",d:"FK to contact person",c:"CONTACT_PARTY_ID"},
+{f:"OwnerId",t:"number",r:"optional",d:"FK to assigned agent",c:"OWNER_ID"},
+{f:"Category",t:"string",r:"optional",d:"FK to service category",c:"CATEGORY_ID"},
+{f:"Channel",t:"string",r:"optional",d:"Channel: PHONE, EMAIL, WEB, CHAT",c:"CHANNEL_INDICATOR"},
+{f:"Description",t:"string",r:"optional",d:"Full SR description",c:"PROBLEM_DESCRIPTION"},
+{f:"CreationDate",t:"datetime",r:"optional",d:"Audit: creation timestamp",c:"CREATION_DATE"}
+]},
+users:{system:"Oracle Fusion",module:"Common",endpoint:"/commonApi/resources/11.13.18.05/users",fields:[
+{f:"UserId",t:"number",r:"PK",d:"Unique user identifier",c:"USER_ID"},
+{f:"Username",t:"string",r:"required",d:"Login username",c:"USERNAME"},
+{f:"PersonId",t:"number",r:"optional",d:"FK to HCM person",c:"PERSON_ID"},
+{f:"Email",t:"string",r:"optional",d:"User email address",c:"EMAIL_ADDRESS"},
+{f:"FirstName",t:"string",r:"optional",d:"User first name",c:"FIRST_NAME"},
+{f:"LastName",t:"string",r:"optional",d:"User last name",c:"LAST_NAME"},
+{f:"ActiveFlag",t:"boolean",r:"optional",d:"Active (true) or inactive",c:"ACTIVE_FLAG"},
+{f:"StartDate",t:"date",r:"optional",d:"Account effective start date",c:"START_DATE"},
+{f:"EndDate",t:"date",r:"optional",d:"Account effective end date",c:"END_DATE"},
+{f:"CredentialType",t:"string",r:"optional",d:"SSO, LOCAL, LDAP",c:"CREDENTIAL_TYPE"},
+{f:"LastLoginDate",t:"datetime",r:"optional",d:"Last successful login",c:"LAST_SUCCESSFUL_LOGIN"}
+]},
+integrations:{system:"Oracle OIC",module:"Integrations",endpoint:"/ic/api/integration/v1/integrations",fields:[
+{f:"id",t:"string",r:"PK",d:"Integration identifier code",c:"id"},
+{f:"version",t:"string",r:"required",d:"Integration version (e.g. 01.00.0000)",c:"version"},
+{f:"name",t:"string",r:"required",d:"Display name of the integration",c:"name"},
+{f:"description",t:"string",r:"optional",d:"Integration description",c:"description"},
+{f:"status",t:"string",r:"required",d:"ACTIVATED, CONFIGURED, DRAFT",c:"status"},
+{f:"style",t:"string",r:"required",d:"ORCHESTRATION, APP_DRIVEN, SCHEDULED, FILE",c:"style"},
+{f:"trigger",t:"object",r:"optional",d:"Trigger connection details",c:"trigger"},
+{f:"trigger.connection.id",t:"string",r:"optional",d:"FK to trigger connection",c:"connection.id"},
+{f:"invoke",t:"array",r:"optional",d:"Invoked connection details",c:"invoke[]"},
+{f:"schedule",t:"object",r:"optional",d:"Schedule definition (cron or iCal)",c:"schedule"},
+{f:"createdBy",t:"string",r:"optional",d:"User who created the integration",c:"createdBy"},
+{f:"createdTime",t:"datetime",r:"optional",d:"Creation timestamp",c:"createdTime"},
+{f:"modifiedBy",t:"string",r:"optional",d:"User who last modified",c:"modifiedBy"},
+{f:"modifiedTime",t:"datetime",r:"optional",d:"Last modification timestamp",c:"modifiedTime"}
+]},
+connections:{system:"Oracle OIC",module:"Connections",endpoint:"/ic/api/integration/v1/connections",fields:[
+{f:"id",t:"string",r:"PK",d:"Connection identifier code",c:"id"},
+{f:"adapterType",t:"string",r:"required",d:"Adapter: REST, SOAP, FTP, DB, ERP, HCM, etc.",c:"adapterType"},
+{f:"displayName",t:"string",r:"required",d:"Human-readable name",c:"name"},
+{f:"status",t:"string",r:"required",d:"CONFIGURED, ERROR",c:"status"},
+{f:"description",t:"string",r:"optional",d:"Connection description",c:"description"},
+{f:"connectionUrl",t:"string",r:"optional",d:"Target endpoint/host URL",c:"url"},
+{f:"securityPolicy",t:"string",r:"optional",d:"Security: BASIC_AUTH, OAUTH, SAML",c:"securityPolicy"},
+{f:"credentials",t:"object",r:"optional",d:"Credentials object (username + password)",c:"credentials"},
+{f:"createdBy",t:"string",r:"optional",d:"Audit: creating user",c:"createdBy"},
+{f:"modifiedTime",t:"datetime",r:"optional",d:"Last modification timestamp",c:"modifiedTime"}
+]},
+"monitoring/integrations":{system:"Oracle OIC",module:"Monitoring",endpoint:"/ic/api/integration/v1/monitoring/integrations",fields:[
+{f:"integrationCode",t:"string",r:"PK",d:"Integration identifier",c:"integrationCode"},
+{f:"integrationVersion",t:"string",r:"required",d:"Integration version",c:"integrationVersion"},
+{f:"totalInstances",t:"number",r:"optional",d:"Total instances executed",c:"totalInstances"},
+{f:"successInstances",t:"number",r:"optional",d:"Count of successful instances",c:"successInstances"},
+{f:"failedInstances",t:"number",r:"optional",d:"Count of failed instances",c:"failedInstances"},
+{f:"abortedInstances",t:"number",r:"optional",d:"Count of aborted instances",c:"abortedInstances"},
+{f:"processingInstances",t:"number",r:"optional",d:"Currently processing instances",c:"processingInstances"},
+{f:"lastRunTime",t:"datetime",r:"optional",d:"Timestamp of last execution",c:"lastRunTime"},
+{f:"avgProcessingTime",t:"number",r:"optional",d:"Average execution time (ms)",c:"avgProcessingTime"}
+]},
+"process/instances":{system:"Oracle OIC",module:"B2B/Process",endpoint:"/ic/api/process/v1/instances",fields:[
+{f:"instanceId",t:"string",r:"PK",d:"Process instance unique identifier",c:"instanceId"},
+{f:"processName",t:"string",r:"required",d:"Name of the process application",c:"processName"},
+{f:"processVersion",t:"string",r:"required",d:"Deployed version of the process",c:"processVersion"},
+{f:"status",t:"string",r:"required",d:"RUNNING, COMPLETED, FAULTED, SUSPENDED",c:"status"},
+{f:"createdBy",t:"string",r:"optional",d:"User who initiated the instance",c:"createdBy"},
+{f:"createdTime",t:"datetime",r:"optional",d:"Instance start timestamp",c:"createdTime"},
+{f:"completedTime",t:"datetime",r:"optional",d:"Instance completion timestamp",c:"completedTime"},
+{f:"data",t:"object",r:"optional",d:"Process payload/variables (dynamic JSON)",c:"data"}
+]}
+};
+
+// Integration Map data
+const INT_MAP=[
+{title:"ERP / Financials",color:"#4f8ef7",icon:"layers",tables:"invoices, payments, journals, purchaseOrders, receipts, suppliers, expenseReports, receivables, budgets, assets"},
+{title:"HCM / Workforce",color:"#34d399",icon:"users",tables:"workers, absences, payrollFlows, jobRequisitions, jobApplications, candidates, performanceDocuments, timeCards, salaries"},
+{title:"CX / Sales & Service",color:"#a78bfa",icon:"briefcase",tables:"accounts, contacts, opportunities, leads, activities, serviceRequests, products, territories"},
+{title:"Common / Platform",color:"#fbbf24",icon:"settings",tables:"users, roles, lookups, lookupValues, flexfieldValueSets, setupData"},
+{title:"OIC Integrations",color:"#fb923c",icon:"git-branch",tables:"integrations (IAR), connections, packages — lifecycle: DRAFT→CONFIGURED→ACTIVATED"},
+{title:"OIC Monitoring",color:"#2dd4bf",icon:"activity",tables:"monitoring/integrations, monitoring/logs, monitoring/instances, monitoring/errors"},
+{title:"OIC B2B",color:"#f472b6",icon:"repeat",tables:"b2b/documents, b2b/schemas, trading partners, EDI/HL7 transactions"},
+{title:"OIC Process",color:"#818cf8",icon:"cpu",tables:"process/instances, process/tasks, process/applications, process/analytics"}
+];
+
+// Architecture Notes
+const ARCH_NOTES=[
+{icon:"columns-3",title:"Oracle Fusion Pillars",desc:"Fusion exposes 4 API base paths (ERP, HCM, CX, Common). Each runs independently; cross-pillar data requires separate calls."},
+{icon:"git-branch",title:"OIC as Integration Middleware",desc:"OIC acts as the integration layer between Fusion and external apps. Connections define adapters; Integrations define the orchestration logic."},
+{icon:"key-round",title:"OAuth 2.0 Flow (Production)",desc:"Client credentials grant: POST to IDCS token endpoint → receive access_token → pass as Bearer in all API calls. Token expires in 3600s; implement refresh logic."},
+{icon:"list",title:"Fusion REST Pagination",desc:"GET list endpoints return items[], count, hasMore, totalResults, limit, offset. Increment offset by limit to page through results."},
+{icon:"refresh-cw",title:"OIC Integration Lifecycle",desc:"DRAFT → CONFIGURED (connection set) → ACTIVATED (running). Deactivate before deleting. Import via IAR file. Schedule with iCal or cron expressions."},
+{icon:"sliders-horizontal",title:"Fusion Descriptive Flexfields (DFF)",desc:"Many Fusion resources expose DFF child resources. Use flexfieldValueSets and flexfieldCategoryDetails endpoints to discover valid values before posting."},
+{icon:"file-up",title:"FBDI vs REST",desc:"For bulk data loads (thousands of records), use File-Based Data Import (FBDI) or BICC extract; REST is better suited for transactional, real-time integration with < 1000 records per call."},
+{icon:"shield",title:"OIC Connection Security",desc:"Connections store credentials encrypted. Use Security Policies: BASIC_AUTH, OAUTH_CLIENT_CREDENTIALS, SAML_20, or NO_SECURITY depending on the adapter target."},
+{icon:"bell",title:"Fusion Business Event Subscriptions",desc:"Complement REST with Oracle Business Events or Fusion Event Catalog for real-time push notifications instead of polling."},
+{icon:"monitor",title:"OIC Monitoring & Alerting",desc:"Use /monitoring/instances to poll for FAULTED instances. Integrate with Oracle Management Cloud or set email notification rules in OIC settings."}
+];
+
+// ============================
+// STATE
+// ============================
+let currentTab='overview';
+let filterSystem='all';
+let filterMethod='all';
+let filterModule='all';
+let searchQuery='';
+let sortCol='name';
+let sortDir='asc';
+let currentPage=1;
+const PAGE_SIZE=20;
+
+// ============================
+// HELPERS
+// ============================
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg||'Copied!';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>showToast()).catch(()=>showToast('Copy failed'));
+}
+
+function getMethodBase(m){
+  if(m.startsWith('GET'))return'GET';
+  if(m.startsWith('POST'))return'POST';
+  if(m.startsWith('PUT'))return'PUT';
+  if(m.startsWith('PATCH'))return'PATCH';
+  if(m.startsWith('DELETE'))return'DELETE';
+  return m;
+}
+
+function methodBadge(m){
+  const base=getMethodBase(m);
+  const cls={GET:'method-get',POST:'method-post',PUT:'method-put',PATCH:'method-patch',DELETE:'method-delete'}[base]||'method-get';
+  return `<span class="${cls} text-[10px] font-semibold px-1.5 py-0.5 rounded mr-1 inline-block mb-0.5">${m}</span>`;
+}
+
+function systemBadgeColor(sys){
+  return sys==='Oracle OIC'?{bg:'rgba(251,146,60,0.12)',c:'#fb923c'}:{bg:'rgba(79,142,247,0.12)',c:'#4f8ef7'};
+}
+
+// ============================
+// SIDEBAR
+// ============================
+function populateSidebar(){
+  const groups=document.querySelectorAll('.sidebar-group');
+  groups.forEach(g=>{
+    const mod=g.dataset.module;
+    const items=ALL_RESOURCES.filter(r=>r.module===mod);
+    const container=g.querySelector('.sidebar-children');
+    container.innerHTML='';
+    items.forEach(r=>{
+      const btn=document.createElement('button');
+      btn.className='sidebar-res-btn w-full text-left text-xs text-tx-400 hover:text-ac-400 py-1 px-2 rounded truncate transition';
+      btn.textContent=r.name;
+      btn.dataset.resource=r.name;
+      btn.dataset.hasSchema=r.hasSchema;
+      container.appendChild(btn);
+    });
+  });
+}
+
+// ============================
+// TABS
+// ============================
+function switchTab(tab){
+  currentTab=tab;
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.classList.toggle('tab-active',b.dataset.tab===tab);
+    b.classList.toggle('tab-inactive',b.dataset.tab!==tab);
+  });
+  document.querySelectorAll('.tab-content').forEach(s=>{
+    s.classList.toggle('hidden',s.id!=='tab-'+tab);
+  });
+}
+
+// ============================
+// RESOURCE TABLE
+// ============================
+function getFilteredResources(){
+  let data=[...ALL_RESOURCES];
+  if(filterSystem!=='all')data=data.filter(r=>r.system===filterSystem);
+  if(filterModule!=='all')data=data.filter(r=>r.module===filterModule);
+  if(filterMethod!=='all')data=data.filter(r=>r.methods.some(m=>getMethodBase(m)===filterMethod));
+  if(searchQuery){
+    const q=searchQuery.toLowerCase();
+    data=data.filter(r=>(r.name+r.endpoint+r.module+r.system+r.notes).toLowerCase().includes(q));
+  }
+  // Sort
+  data.sort((a,b)=>{
+    let va=a[sortCol]||'',vb=b[sortCol]||'';
+    if(typeof va==='string')va=va.toLowerCase();
+    if(typeof vb==='string')vb=vb.toLowerCase();
+    if(va<vb)return sortDir==='asc'?-1:1;
+    if(va>vb)return sortDir==='asc'?1:-1;
+    return 0;
+  });
+  return data;
+}
+
+function renderResourceTable(){
+  const data=getFilteredResources();
+  const total=data.length;
+  const totalPages=Math.max(1,Math.ceil(total/PAGE_SIZE));
+  if(currentPage>totalPages)currentPage=totalPages;
+  const start=(currentPage-1)*PAGE_SIZE;
+  const page=data.slice(start,start+PAGE_SIZE);
+  const tbody=document.getElementById('resource-tbody');
+  tbody.innerHTML='';
+  page.forEach(r=>{
+    const sc=systemBadgeColor(r.system);
+    const tr=document.createElement('tr');
+    tr.className='hover:bg-bg-600/50 transition';
+    tr.innerHTML=`
+      <td class="px-4 py-3"><span class="code-font text-sm text-tx-100 font-medium">${r.name}</span></td>
+      <td class="px-4 py-3 hidden lg:table-cell"><span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full" style="background:${sc.bg};color:${sc.c}">${r.system}</span></td>
+      <td class="px-4 py-3"><span class="text-xs text-tx-300">${r.module}</span></td>
+      <td class="px-4 py-3 hidden md:table-cell"><span class="code-font text-xs text-tx-400">${r.version}</span></td>
+      <td class="px-4 py-3"><div class="flex flex-wrap">${r.methods.map(m=>methodBadge(m)).join('')}</div></td>
+      <td class="px-4 py-3 hidden xl:table-cell"><span class="code-font text-[11px] text-tx-400 break-all">${r.endpoint}</span></td>
+      <td class="px-4 py-3 hidden lg:table-cell"><span class="text-xs text-tx-400">${r.notes}</span></td>
+      <td class="px-4 py-3">${r.hasSchema?'<button class="schema-link-btn text-[10px] font-semibold text-ac-400 hover:text-ac-500 whitespace-nowrap" data-schema="'+r.name+'">Schema →</button>':''}</td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('resource-count').textContent=total;
+  document.getElementById('page-info').textContent=`${start+1}–${Math.min(start+PAGE_SIZE,total)} of ${total}`;
+  document.getElementById('prev-page').disabled=currentPage<=1;
+  document.getElementById('next-page').disabled=currentPage>=totalPages;
+
+  // bind schema links
+  tbody.querySelectorAll('.schema-link-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      switchTab('schemas');
+      document.getElementById('schema-picker').value=b.dataset.schema;
+      renderSchema(b.dataset.schema);
+    });
+  });
+}
+
+// ============================
+// SCHEMAS
+// ============================
+function populateSchemaPicker(){
+  const sel=document.getElementById('schema-picker');
+  Object.keys(SCHEMAS).forEach(k=>{
+    const o=document.createElement('option');
+    o.value=k;
+    o.textContent=`${k} (${SCHEMAS[k].module})`;
+    sel.appendChild(o);
+  });
+}
+
+function renderSchema(key){
+  const s=SCHEMAS[key];
+  if(!s){document.getElementById('schema-detail').classList.add('hidden');return;}
+  document.getElementById('schema-detail').classList.remove('hidden');
+  document.getElementById('schema-title').textContent=key;
+  const sc=systemBadgeColor(s.system);
+  document.getElementById('schema-system-badge').textContent=s.system;
+  document.getElementById('schema-system-badge').style.cssText=`background:${sc.bg};color:${sc.c}`;
+  document.getElementById('schema-module-badge').textContent=s.module;
+  document.getElementById('schema-endpoint').textContent=s.endpoint;
+  const tbody=document.getElementById('schema-tbody');
+  tbody.innerHTML='';
+  s.fields.forEach((f,i)=>{
+    const reqColor=f.r==='PK'?'text-ac-400':f.r==='required'?'text-mg-g':'text-tx-500';
+    const tr=document.createElement('tr');
+    tr.className=(i%2===0?'bg-bg-700/30':'')+' hover:bg-bg-600/30 transition';
+    tr.innerHTML=`
+      <td class="px-4 py-2.5 code-font text-sm text-tx-100 font-medium whitespace-nowrap">${f.f}</td>
+      <td class="px-4 py-2.5"><span class="text-xs px-1.5 py-0.5 rounded bg-bg-600 text-tx-300">${f.t}</span></td>
+      <td class="px-4 py-2.5 ${reqColor} text-xs font-semibold">${f.r}</td>
+      <td class="px-4 py-2.5 text-xs text-tx-300 hidden md:table-cell">${f.d}</td>
+      <td class="px-4 py-2.5 code-font text-[11px] text-tx-500 hidden lg:table-cell">${f.c}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ============================
+// INTEGRATION MAP
+// ============================
+function renderIntMap(){
+  const grid=document.getElementById('int-map-grid');
+  grid.innerHTML='';
+  INT_MAP.forEach(item=>{
+    const div=document.createElement('div');
+    div.className='card p-5 border-t-2';
+    div.style.borderTopColor=item.color;
+    div.innerHTML=`
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="${item.icon}" class="w-5 h-5" style="color:${item.color}"></i>
+        <h3 class="text-sm font-semibold text-tx-100">${item.title}</h3>
+      </div>
+      <p class="text-xs text-tx-300 leading-relaxed code-font">${item.tables}</p>`;
+    grid.appendChild(div);
+  });
+  if(typeof lucide!=="undefined"&&typeof lucide.createIcons==="function")lucide.createIcons();
+}
+
+// ============================
+// ARCHITECTURE NOTES
+// ============================
+function renderArchNotes(){
+  const grid=document.getElementById('arch-notes-grid');
+  grid.innerHTML='';
+  ARCH_NOTES.forEach((n,i)=>{
+    const colors=['#4f8ef7','#34d399','#fbbf24','#a78bfa','#fb923c','#2dd4bf','#f472b6','#818cf8','#f87171','#4f8ef7'];
+    const c=colors[i%colors.length];
+    const div=document.createElement('div');
+    div.className='card p-5';
+    div.innerHTML=`
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 flex-shrink-0"><i data-lucide="${n.icon}" class="w-5 h-5" style="color:${c}"></i></div>
+        <div>
+          <h3 class="text-sm font-semibold text-tx-100 mb-1">${n.title}</h3>
+          <p class="text-xs text-tx-300 leading-relaxed">${n.desc}</p>
+        </div>
+      </div>`;
+    grid.appendChild(div);
+  });
+  if(typeof lucide!=="undefined"&&typeof lucide.createIcons==="function")lucide.createIcons();
+}
+
+// ============================
+// GLOBAL SEARCH
+// ============================
+function handleGlobalSearch(q){
+  if(!q){return;}
+  const ql=q.toLowerCase();
+  // Find matching resource
+  const match=ALL_RESOURCES.find(r=>(r.name+r.endpoint+r.module+r.notes).toLowerCase().includes(ql));
+  if(match){
+    switchTab('resources');
+    document.getElementById('resource-search').value=q;
+    searchQuery=ql;
+    currentPage=1;
+    renderResourceTable();
+  }
+}
+
+// ============================
+// CSV EXPORT
+// ============================
+function exportCSV(){
+  const data=getFilteredResources();
+  let csv='Resource,System,Module,Version,Methods,Endpoint,Notes\n';
+  data.forEach(r=>{
+    csv+=`"${r.name}","${r.system}","${r.module}","${r.version}","${r.methods.join('; ')}","${r.endpoint}","${r.notes}"\n`;
+  });
+  const blob=new Blob([csv],{type:'text/csv'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='oracle-api-resources.csv';
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+  showToast('CSV exported!');
+}
+
+// ============================
+// INIT & EVENT BINDING
+// ============================
+populateSidebar();
+populateSchemaPicker();
+renderResourceTable();
+renderIntMap();
+renderArchNotes();
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>switchTab(b.dataset.tab));
+});
+
+// System filter
+document.querySelectorAll('.sys-pill').forEach(b=>{
+  b.addEventListener('click',()=>{
+    filterSystem=b.dataset.system;
+    currentPage=1;
+    document.querySelectorAll('.sys-pill').forEach(p=>{p.classList.remove('pill-active');p.classList.add('pill-inactive');});
+    b.classList.remove('pill-inactive');b.classList.add('pill-active');
+    renderResourceTable();
+  });
+});
+
+// Method filter
+document.querySelectorAll('.meth-pill').forEach(b=>{
+  b.addEventListener('click',()=>{
+    filterMethod=b.dataset.method;
+    currentPage=1;
+    document.querySelectorAll('.meth-pill').forEach(p=>{p.classList.remove('pill-active');p.classList.add('pill-inactive');});
+    b.classList.remove('pill-inactive');b.classList.add('pill-active');
+    renderResourceTable();
+  });
+});
+
+// Module filter
+document.querySelectorAll('.mod-pill').forEach(b=>{
+  b.addEventListener('click',()=>{
+    filterModule=b.dataset.module;
+    currentPage=1;
+    document.querySelectorAll('.mod-pill').forEach(p=>{p.classList.remove('pill-active');p.classList.add('pill-inactive');});
+    b.classList.remove('pill-inactive');b.classList.add('pill-active');
+    renderResourceTable();
+  });
+});
+
+// Resource search
+document.getElementById('resource-search').addEventListener('input',function(){
+  searchQuery=this.value.toLowerCase();
+  currentPage=1;
+  renderResourceTable();
+});
+
+// Global search
+document.getElementById('global-search').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){handleGlobalSearch(this.value);}
+});
+
+// Sort headers
+document.querySelectorAll('th[data-sort]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    if(sortCol===th.dataset.sort){sortDir=sortDir==='asc'?'desc':'asc';}
+    else{sortCol=th.dataset.sort;sortDir='asc';}
+    renderResourceTable();
+  });
+});
+
+// Pagination
+document.getElementById('prev-page').addEventListener('click',()=>{if(currentPage>1){currentPage--;renderResourceTable();}});
+document.getElementById('next-page').addEventListener('click',()=>{currentPage++;renderResourceTable();});
+
+// Schema picker
+document.getElementById('schema-picker').addEventListener('change',function(){renderSchema(this.value);});
+
+// Schema copy endpoint
+document.getElementById('schema-copy-ep').addEventListener('click',function(){
+  copyText(document.getElementById('schema-endpoint').textContent);
+});
+
+// Copy buttons
+document.querySelectorAll('.copy-btn[data-copy]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const target=document.getElementById(b.dataset.copy);
+    if(target)copyText(target.textContent);
+  });
+});
+
+// Export CSV
+document.getElementById('export-csv').addEventListener('click',exportCSV);
+
+// Sidebar group toggles
+document.querySelectorAll('.sidebar-group-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const group=b.closest('.sidebar-group');
+    const children=group.querySelector('.sidebar-children');
+    const chevron=b.querySelector('.sidebar-chevron');
+    const isOpen=!children.classList.contains('hidden');
+    children.classList.toggle('hidden');
+    if(chevron)chevron.style.transform=isOpen?'':'rotate(90deg)';
+  });
+});
+
+// Sidebar resource clicks
+document.addEventListener('click',function(e){
+  const btn=e.target.closest('.sidebar-res-btn');
+  if(!btn)return;
+  const rName=btn.dataset.resource;
+  const hasSchema=btn.dataset.hasSchema==='true';
+  if(hasSchema){
+    switchTab('schemas');
+    document.getElementById('schema-picker').value=rName;
+    renderSchema(rName);
+  }else{
+    switchTab('resources');
+    document.getElementById('resource-search').value=rName;
+    searchQuery=rName.toLowerCase();
+    currentPage=1;
+    renderResourceTable();
+  }
+  // Close mobile sidebar
+  document.getElementById('sidebar').classList.add('-translate-x-full');
+  document.getElementById('sidebar-overlay').classList.add('hidden');
+});
+
+// Mobile sidebar
+document.getElementById('mobile-menu-btn').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.remove('-translate-x-full');
+  document.getElementById('sidebar-overlay').classList.remove('hidden');
+});
+document.getElementById('sidebar-close').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.add('-translate-x-full');
+  document.getElementById('sidebar-overlay').classList.add('hidden');
+});
+document.getElementById('sidebar-overlay').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.add('-translate-x-full');
+  document.getElementById('sidebar-overlay').classList.add('hidden');
+});
+</script>
+</body>
+</html>
